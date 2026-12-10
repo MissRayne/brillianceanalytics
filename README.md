@@ -12,3 +12,5 @@ Branches
 Rule (W-136): nothing reaches main without Krisstael's explicit go for that build.
 The build kit (tests, translations, tools) stays in BRILLIANCE-ANALYTICS-BUILD-KIT.zip, not here.
 No passwords or keys in this repo: they live in the Cloudflare dashboard.
+
+Linked to Cloudflare Workers Builds on Dec 10 2026 (root directories: worker, site).
