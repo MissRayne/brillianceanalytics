@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brilliance Analytics Standard™ — What It Takes to Qualify & Stay Verified</title>
+<meta name="description" content="The Brilliance Analytics Standard in plain language: exactly what a manufacturer or a laboratory must do to qualify, to stay Brilliance-Verified, and what causes them to lose the mark.">
+<meta name="theme-color" content="#2b9fb3">
+<link rel="canonical" href="https://brillianceanalytics.com/standards/">
+<link rel="icon" href="/img/logo.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700;800&family=Italianno&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/analytics.css">
+<style>
+  .swrap{max-width:820px;margin:0 auto}
+  .intro{max-width:680px;margin:0 auto;font-size:1.12rem;line-height:1.7;color:#3a4650;text-align:center}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:26px auto 6px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-weight:700;font-size:.95rem;border:1px solid #cfe0e6;background:#fff;color:#15323a;border-radius:999px;padding:10px 22px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:#0091C7;color:#fff;border-color:#0091C7}
+  .pane{display:none}.pane.on{display:block}
+  .grp{margin:22px 0}
+  .grp h3{font-family:var(--serif,"Cormorant Garamond");font-size:clamp(1.4rem,4vw,1.9rem);color:#0b6c85;margin:0 0 2px}
+  .grp .gh{font-size:.9rem;color:#6b7b80;margin:0 0 12px}
+  details{background:#fff;border:1px solid #e3eaee;border-radius:12px;margin:10px 0;box-shadow:0 3px 14px rgba(0,0,0,.04);overflow:hidden}
+  details[open]{border-color:#9fd6e6}
+  summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:flex-start;gap:12px;font-weight:700;color:#15323a;font-size:1.02rem}
+  summary::-webkit-details-marker{display:none}
+  summary .dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#0091C7;margin-top:7px}
+  summary .plus{margin-left:auto;flex:0 0 auto;color:#0091C7;font-size:1.3rem;line-height:1;transition:transform .15s}
+  details[open] summary .plus{transform:rotate(45deg)}
+  .body{padding:0 18px 16px 39px;color:#3a4650;line-height:1.65;font-size:.98rem}
+  .body p{margin:.5rem 0}
+  .body .mean{color:#0b6c85;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+  .lose details{border-color:#edc9c1}.lose summary .dot{background:#8A5010}.lose summary .plus{color:#8A5010}
+  .moat{background:#eaf6f9;border-radius:14px;padding:22px 24px;margin:26px auto 0;max-width:760px;text-align:center}
+  .moat h4{font-family:var(--serif);font-size:clamp(1.3rem,3.5vw,1.8rem);margin:0 0 .4rem;color:#0b6c85}
+</style>
+<style id="bac-css">
+.bac{padding:clamp(26px,4.2vw,56px) 16px}
+.bac-in{max-width:720px;margin:0 auto;background:rgba(255,255,255,.96);border:1px solid #e6eef0;border-radius:18px;padding:clamp(26px,4vw,52px) clamp(20px,4.2vw,56px);box-shadow:0 14px 40px rgba(11,60,80,.10);text-align:left;color:#2c3a41;line-height:1.65}
+.bac-in h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.16;color:#1a2230;margin:0 0 1rem}
+.bac-in h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.25;color:#0b6c85;margin:2.1rem 0 .6rem}
+.bac-in p{margin:0 0 1.05rem;font-size:17px;line-height:1.65;max-width:68ch;color:#2c3a41;text-align:left}
+.bac-in p.bac-b{margin:1.35rem 0 .35rem;color:#1a2230}
+.bac-in ol{margin:.2rem 0 1.1rem 1.25rem;padding:0;font-size:17px}.bac-in ol li{margin:0 0 .5rem}
+.bac-btns{display:flex;flex-wrap:wrap;gap:12px;margin:1.7rem 0 .3rem}
+.bac-btns .btn{margin:0;min-height:48px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.bac-btns .bac-ghost{background:#fff;color:#0b6c85;border:1px solid #9fd3de}
+.bac-in .bac-steps{margin:.3rem 0 1.2rem;display:block;counter-reset:none}
+.bac-in .bac-steps .stepc{display:block;background:#f6fbfc;border:1px solid #dcecf0;border-radius:12px;padding:16px 18px;margin:0 0 10px;box-shadow:none}
+.bac-in .bac-steps .stepc::before{display:none;content:none}
+.bac-in .bac-steps .stepc h3{font-family:inherit;font-weight:700;font-size:1.02rem;color:#1a2230;margin:0 0 .35rem}
+.bac-in .bac-steps .stepc p{font-size:16px;margin:0;color:#2c3a41;max-width:none}
+@media(max-width:720px){.bac{padding:22px 12px}.bac-in p,.bac-in ol{font-size:16.5px}.bac-btns{flex-direction:column}.bac-btns .btn{text-align:center}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+
+  <section class="block" style="padding-top:1.6rem">
+    <div class="sec-head center swrap">
+      <span class="eyebrow center">The Brilliance Analytics Standard&trade;</span>
+      <h2 style="font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.1">What it takes to be Brilliance-Verified.</h2>
+      <p class="intro" style="margin-top:1rem">Brilliance is an agency, not a rubber stamp. Both sides &mdash; the manufacturers who test their products and the laboratories that run the analysis &mdash; have to qualify, and keep qualifying. Here is exactly what each requirement means, in plain language. Tap any line to see what we actually hold you to.</p>
+      <p class="intro" style="margin-top:.8rem"><b>The Brilliance Analytics Standard for a result:</b> purity above 95% and impurities of 3% or less. A result outside that is still published, and every certificate on that batch is flagged.</p>
+    </div>
+  </section>
+<section class="bac" id="approved-16" data-approved-section="16"><div class="bac-in">
+<h2>Earning Verification Is Only the Beginning.</h2>
+<p>The Brilliance Analytics Standard is designed for businesses that take product quality seriously and are prepared to demonstrate that commitment consistently.</p>
+<p>Any eligible customer can request product testing through Brilliance Analytics without first applying for supplier qualification.</p>
+<p>Businesses seeking to participate in the Brilliance Verified program must meet the applicable verification requirements.</p>
+<p>Ordering a test does not automatically qualify a business or product for Brilliance Verified status.</p>
+<p>Continued participation depends on maintaining current batch certificates, providing accurate product information, and cooperating with ongoing verification procedures.</p>
+<h3>Clear Standards. Consistent Expectations.</h3>
+<p>The Brilliance Analytics Standard establishes defined testing and verification requirements for participating products and businesses.</p>
+<p>Applicable acceptance criteria depend on the product, analytical method, and requirements of the verification program.</p>
+<p>Each batch certificate has a defined validity period, with its expiration date displayed in the live verification record.</p>
+<p>Products represented as Brilliance Verified must have their own current, batch-specific verification.</p>
+<h3>Protecting the Integrity of the Standard</h3>
+<p>Certificates may be invalidated when verification requirements are no longer met, testing identifies a material discrepancy, or a certificate is misrepresented.</p>
+<p>Participating laboratories are also subject to ongoing performance requirements.</p>
+<p>The Brilliance Analytics Standard is an independently developed verification program, not a government certification or regulatory product approval.</p>
+<div class="bac-btns"><a class="btn btn-primary" href="#requirements">Review Qualification Requirements</a></div>
+</div></section>
+
+
+  <section class="block" id="requirements">
+    <div class="swrap">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-pane="mfg">For manufacturers</button>
+        <button role="tab" aria-selected="false" data-pane="lab">For laboratories</button>
+      </div>
+
+      <!-- ===================== MANUFACTURERS ===================== -->
+      <div class="pane on" id="pane-mfg">
+
+        <div class="grp">
+          <h3>Qualify</h3>
+          <p class="gh">What you prove once, to get in.</p>
+
+          <details><summary><span class="dot"></span>Real, verifiable company with a working contact<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>You are a real, identifiable business &mdash; not an anonymous handle or a throwaway storefront. We need to be able to confirm who you are: a findable public presence (a website or an established store), a business name we can trace, and a real address or registration.</p>
+              <p><b>Working contact</b> means a named human who actually answers &mdash; an email that gets a reply within one business day and a phone or channel that connects to a person, not a dead inbox. If we can&rsquo;t reach you, we can&rsquo;t vouch for you.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>You test the product as you actually sell it<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>The vial you send for testing is the same product, same formulation, same batch that a customer actually receives off your shelf. No cleaned-up &ldquo;ringer,&rdquo; no special sample made just for the test, no swapping a good batch for a weak one.</p>
+              <p>This is the whole point of independent verification: the certificate has to describe what buyers really get, or it means nothing.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Your first batch passes an independent test<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Before you carry the mark, one of your products goes through the full independent analysis &mdash; identity, purity, and content &mdash; and it has to pass. Qualifying is not automatic; it is earned on a real result. Buyers know not everyone passes, and that is exactly what makes the mark worth having.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="grp">
+          <h3>Stay verified</h3>
+          <p class="gh">What you keep doing, or the mark goes away.</p>
+
+          <details><summary><span class="dot"></span>You&rsquo;re willing to stay verified &mdash; and you do it<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Being Brilliance-Verified is a standing commitment, not a one-time badge. You agree up front to keep meeting the standard &mdash; keeping current certificates on what you sell and testing new batches as you produce them.</p>
+              <p>If you stop, you don&rsquo;t just lose the mark &mdash; you lose access to testing through Brilliance and the pricing that comes with it. Staying in the program is how you keep the mark and the credibility.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Keep current certificates on what you sell<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Peptides and research compounds change over time and vary batch to batch &mdash; a result from a year ago tells a buyer nothing about the vial in their hand today. Every certificate is valid for 90 days and can be extended once.</p>
+              <p>Every certificate stays valid for 90 days from the batch's test date. A batch's certificates can be extended once for another 90 days. When a batch is sold through, you test the next batch &mdash; so a current, trustworthy certificate stays in front of every buyer.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>A current certificate on every product you sell under the mark<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>You don&rsquo;t get to verify one product and fly the Brilliance mark across your whole catalog. Anything you present as Brilliance-Verified must have its own current (under 90 days) certificate tied to the batch being sold. No borrowing one product&rsquo;s result to cover another.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>You pass random blind pulls<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>From time to time Brilliance buys your product anonymously &mdash; a normal customer order, placed quietly from your own store &mdash; and tests it. It has to match what your certificate claims: right identity, purity in range, content within tolerance of the label.</p>
+              <p>This is what stops anyone from testing a good batch once and selling something weaker afterward. It is the difference between a mark that means something and a logo anyone could fake.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="grp lose">
+          <h3>Lose the mark</h3>
+          <p class="gh">The lines that end it.</p>
+
+          <details><summary><span class="dot"></span>A faked, edited, or expired certificate<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Altering a Brilliance certificate, reusing one that has expired or been voided, or presenting a result that was never issued &mdash; any of these ends your standing immediately. The certificate is our name, not just yours.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>A blind pull that fails<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>If an anonymous pull comes back failing identity, or more than ten percent under the labeled content, the product sold does not match the product verified. That breaks the promise the mark makes to buyers, and the mark comes off.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Letting everything lapse past 90 days<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>If your certificates all expire and nothing current is in their place, there is nothing current for a buyer to trust. The mark is only live while your verification is.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ===================== LABORATORIES ===================== -->
+      <div class="pane" id="pane-lab">
+
+        <div class="moat" style="margin:4px auto 22px">
+          <p style="max-width:640px;margin:0 auto .8rem;color:#3a4650;line-height:1.7">Brilliance Analytics maintains a carefully selected network of qualified laboratories.</p>
+          <p style="max-width:640px;margin:0 auto .8rem;color:#3a4650;line-height:1.7">Our network expands according to testing demand and the ability of additional laboratories to meet and maintain the Brilliance Analytics Standard.</p>
+          <p style="max-width:640px;margin:0 auto .8rem;color:#3a4650;line-height:1.7">Participation depends on demonstrated technical capability, consistent performance, and continued compliance with our qualification requirements.</p>
+        </div>
+
+        <div class="grp">
+          <h3>Qualify</h3>
+          <p class="gh">What you prove once, to join the agency.</p>
+
+          <details><summary><span class="dot"></span>Recognized accreditation<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p><b>All Brilliance Analytics testing is performed through accredited, qualified laboratories.</b> Accreditation scopes vary, and each laboratory must demonstrate the technical competence required for the testing services it provides. We need records we can review and results that hold up when we check them. What we will not accept is &ldquo;trust us&rdquo; with nothing behind it.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Appropriate, documented methods<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Your test methods are written down and repeatable &mdash; so the same sample run again, or run by someone else at your lab, gives the same answer. Laboratories must demonstrate that their methods are appropriate for the testing services they provide and meet the applicable Brilliance qualification requirements. We need to see the method, not just the number it produced.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Documented chain of custody<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Every sample is tracked from the moment it arrives to the moment the result is issued &mdash; who received it, how it was stored and handled, who tested it, when. If a result is ever questioned, that paper trail is the answer to &ldquo;is this really the sample that was submitted?&rdquo;</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>A named human reachable within one business day<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>A specific person at your lab we can reach by phone and email and hear back from within one business day. Client work moves on real timelines; we don&rsquo;t route volume to a lab we can&rsquo;t get a straight answer from.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Signed mutual NDA &amp; non-circumvention<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Before any work is routed, you sign a mutual confidentiality and non-circumvention agreement. It protects both sides&rsquo; information &mdash; and it makes binding the one rule that matters most: the clients and relationships Brilliance brings you are Brilliance&rsquo;s, and you will not go around us to them.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="grp">
+          <h3>Stay verified</h3>
+          <p class="gh">What keeps you in the agency.</p>
+
+          <details><summary><span class="dot"></span>You pass periodic blind cross-check samples<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Yes &mdash; we run blind cross-checks on our labs. From time to time Brilliance sends you a sample without telling you it&rsquo;s a check: a compound of known composition, or one split and sent to more than one lab. Your result has to come back correct and consistent, within normal analytical tolerance.</p>
+              <p>This is the single thing that makes &ldquo;cross-checked by Brilliance&rdquo; mean more than a logo. It proves &mdash; continuously, not just once at sign-up &mdash; that your lab is actually measuring accurately, and it protects every manufacturer and buyer downstream.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>You hold your committed turnaround and capacity<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>The turnaround time and weekly capacity you committed to at qualification are what we route work against. Consistently missing them means we can&rsquo;t rely on you with client volume &mdash; so reliability, not just accuracy, is part of staying in.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>You deliver raw data plus a clean, generic COA every time<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Every job comes back as the underlying raw data (chromatograms, spectra) plus a clean certificate with no third-party branding. Brilliance builds the client-facing certificate; your job is accurate, unbranded, complete analytical output &mdash; delivered the same way every time.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="grp lose">
+          <h3>Lose the mark</h3>
+          <p class="gh">The lines that end it.</p>
+
+          <details><summary><span class="dot"></span>A failed blind cross-check<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>If a blind cross-check comes back wrong &mdash; an identity miss, or a result outside tolerance on a known sample &mdash; the core promise of the program is broken. Accuracy is the one thing that cannot slip.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Going around Brilliance to a client<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>Any attempt to contact, solicit, divert, or take on a Brilliance client or referral directly &mdash; cutting us out of a relationship we brought you &mdash; ends your qualification and triggers the non-circumvention agreement you signed. This is not negotiable.</p>
+            </div>
+          </details>
+
+          <details><summary><span class="dot"></span>Accreditation or competence lapsing<span class="plus">+</span></summary>
+            <div class="body"><div class="mean">What this means</div>
+              <p>If the accreditation or the documented competence that qualified you lapses and isn&rsquo;t restored, the basis for routing work to you is gone until it&rsquo;s back in good standing.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="moat">
+        <span class="eyebrow center">Why it&rsquo;s built this way</span>
+        <h4>One standard. Both sides. Always.</h4>
+        <p style="max-width:620px;margin:0 auto;color:#3a4650;line-height:1.7">Keeping current certificates on what you sell keeps every certificate current instead of stale. The blind pulls and blind cross-checks are what make the mark mean something a buyer can actually rely on. Qualify, and keep qualifying &mdash; that&rsquo;s the whole promise.</p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <a href="/order/" class="btn btn-primary">Open a testing account</a>
+          <a href="/partners/#labs" class="btn btn-ghost">Apply as a lab</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="enforcement">
+    <div class="sec-head center"><span class="eyebrow center">Enforcement</span><h2>How we enforce the Standard</h2></div>
+    <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid #e3eaee;border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.04);padding:26px 28px;line-height:1.7;color:#3a4650;font-size:1.03rem">
+      <p>Every certificate we issue can be checked, and we check them. We run random spot-checks on product in the market. We buy or collect samples, match them to the batch on the certificate, and test them through a different qualified lab than the original.</p>
+      <p>When a result doesn&rsquo;t match: the certificate is voided immediately, and anyone who scans it sees that. If a spot-check on a batch fails, every certificate tied to that batch is voided, for every company that holds one. If a lab&rsquo;s results don&rsquo;t hold up, the lab is removed.</p>
+      <p>We apply the same standard to everyone, every time. That&rsquo;s what makes a Brilliance certificate worth carrying.</p>
+      <p style="margin-top:1rem"><a href="/coa/integrity" style="color:#0091C7;font-weight:700">See our Integrity Record &rarr;</a> &nbsp;&middot;&nbsp; <a href="/coa/results" style="color:#0091C7;font-weight:700">See every result &rarr;</a></p>
+    </div>
+  </section>
+
+</main>
+<div id="site-footer"></div>
+<script src="/assets/app.js"></script>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.tabs button');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-selected','false');});
+    b.setAttribute('aria-selected','true');
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+    document.getElementById('pane-'+b.getAttribute('data-pane')).classList.add('on');
+    window.scrollTo({top:document.querySelector('.tabs').offsetTop-70,behavior:'smooth'});
+  }); });
+  // deep-link: /standards/#lab opens the lab pane
+  if(location.hash==='#lab'||location.hash==='#labs'){ document.querySelector('.tabs button[data-pane="lab"]').click(); }
+})();
+</script>
+</body>
+</html>

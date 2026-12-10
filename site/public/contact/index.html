@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Brilliance Analytics</title>
+<meta name="description" content="Reach Brilliance Analytics through the form below. Posted response times for quotes, general questions, technical questions and rush orders.">
+<meta name="theme-color" content="#2b9fb3">
+<link rel="canonical" href="https://brillianceanalytics.com/contact/">
+<link rel="icon" href="/img/logo.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700;800&family=Italianno&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/analytics.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+  <section class="block" style="padding:1rem 0 0"><img class="pagehero" src="/img/contact2.jpg" alt="Brilliance Analytics"></section>
+  <section class="block">
+    <div class="sec-head center"><span class="eyebrow center">Contact</span><h2>Talk to a human</h2>
+      <p class="bal">A real inbox, monitored on a posted schedule. Here&rsquo;s when to expect a reply.</p></div>
+
+    <div class="ordgrid">
+      <div>
+        <h3 style="font-family:var(--serif);margin-bottom:.6rem">Response times</h3>
+        <div class="sla">
+          <div class="r"><span>Quote requests</span><b>within 24 hours</b></div>
+          <div class="r"><span>General inquiries</span><b>2–4 hours</b></div>
+          <div class="r"><span>Technical questions</span><b>same business day</b></div>
+          <div class="r"><span>Rush orders</span><b>immediate</b></div>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:.8rem">Business hours, Mon–Fri. Every order and message gets an automatic acknowledgement immediately; a person follows up within the windows above.</p>
+      </div>
+
+      <div>
+        <div class="summary" style="position:static">
+          <h3 style="font-family:var(--serif);margin-bottom:.6rem">Send a message</h3>
+          <div class="field"><label>Name</label><input id="c-name" autocomplete="name"></div>
+          <div class="field"><label>Email</label><input id="c-email" type="email" autocomplete="email"></div>
+          <div class="field"><label>Topic</label>
+            <select id="c-topic"><option>Quote request</option><option>General inquiry</option><option>Technical question</option><option>Rush order</option><option>Existing order</option></select></div>
+          <div class="field"><label>Order reference (if any)</label><input id="c-ref" placeholder="BA-…"></div>
+          <div class="field"><label>Message</label><textarea id="c-msg" rows="4"></textarea></div>
+          <p id="c-err" style="color:var(--coral);font-weight:700;display:none"></p>
+          <button class="btn btn-primary" id="c-send" style="width:100%">Send</button>
+          <div id="c-ok" style="display:none;margin-top:.8rem" class="callout">Thanks — your message is in. You&rsquo;ll get an email acknowledgement now and a reply within the posted window.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/app.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  $('#c-send').addEventListener('click',function(){
+    var e=$('#c-err'); e.style.display='none';
+    var name=$('#c-name').value.trim(), email=$('#c-email').value.trim(), msg=$('#c-msg').value.trim();
+    if(!name||!/.+@.+\..+/.test(email)||!msg){e.textContent='Please add your name, a valid email and a message.';e.style.display='block';return;}
+    var topic=$('#c-topic').value, oref=$('#c-ref').value.trim();
+    var full='['+topic+']'+(oref?' (ref: '+oref+')':'')+'\n\n'+msg;
+    var payload={name:name,email:email,message:full,referral:(window.BT&&BT.referral)||''};
+    var btn=$('#c-send'); btn.disabled=true;
+    fetch(BT.worker+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json();})
+      .then(function(){$('#c-ok').style.display='block';btn.style.display='none';})
+      .catch(function(){e.textContent='Could not send — please try again.';e.style.display='block';btn.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>

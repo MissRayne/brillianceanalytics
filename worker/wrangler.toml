@@ -1,0 +1,59 @@
+# Back end: Cloudflare Worker brillianceanalytics-mail
+# Deployed by Cloudflare Workers Builds from this folder (root directory: worker).
+# Passwords and plain-text settings (ADMIN_KEY, LAB_KEY, MAIL_FROM, MAIL_TO, PUBLIC_URL, SHIP_ADDRESS,
+# SITE_URL, WORKER_URL) and the secret RESEND_API_KEY stay in the Cloudflare dashboard. keep_vars keeps them.
+# Never put a password or key in this file.
+name = "brillianceanalytics-mail"
+main = "worker.js"
+compatibility_date = "2026-08-28"
+workers_dev = true
+keep_vars = true
+
+routes = [
+  { pattern = "brillianceanalytics.com/coa/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/c/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/verify/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/referral*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/logout*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/extend*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/lab-qualify*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/slip/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/coa-photo/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/register*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/qr/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/logo/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/card/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/account*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/api/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/setpw*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/unsubscribe*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/shipped*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/confirm-buyers*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/my-receipt*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/request-invoice*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/cobrand-request*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/cert-extend*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/b/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/coa-img/*", zone_name = "brillianceanalytics.com" },
+  { pattern = "brillianceanalytics.com/evidence/*", zone_name = "brillianceanalytics.com" },
+]
+
+[triggers]
+crons = ["0 13 * * *"]
+
+[[kv_namespaces]]
+binding = "REFCODES"
+id = "1bd7a6d3790d4db0b69783e7c291d4d0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "brilliance"
+database_id = "bdb1a537-ae38-470a-b469-b36bd44335de"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true

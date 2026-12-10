@@ -1,0 +1,15 @@
+/results /coa/results 301
+/results/ /coa/results 301
+/integrity /coa/integrity 301
+/integrity/ /coa/integrity 301
+/example /coa/EXAMPLE 301
+/example/ /coa/EXAMPLE 301
+/cobrand-request https://brillianceanalytics-mail.brillianceonline.workers.dev/cobrand-request 302
+/verified-supply /testing-request/ 301
+/verified-supply/ /testing-request/ 301
+/pricing /order/ 301
+/pricing/ /order/ 301
+/referral / 301
+/referral/ / 301
+/suppliers /testing-request/ 301
+/suppliers/ /testing-request/ 301

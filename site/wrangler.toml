@@ -1,0 +1,14 @@
+# Website: Cloudflare Worker brillianceanalytics-site (static files only)
+# Deployed by Cloudflare Workers Builds from this folder (root directory: site).
+name = "brillianceanalytics-site"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+routes = [
+  { pattern = "brillianceanalytics.com", custom_domain = true },
+  { pattern = "www.brillianceanalytics.com", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+

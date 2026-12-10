@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order a Test — Brilliance Analytics</title>
+<meta name="description" content="Order peptide testing. Set up your account to see your live pricing, choose tests per batch, and ship.">
+<meta name="theme-color" content="#2b9fb3">
+<link rel="canonical" href="https://brillianceanalytics.com/order/">
+<link rel="icon" href="/img/logo.png"><link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700;800&family=Italianno&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/analytics.css">
+<style>
+  .lang-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:.45rem}
+  .lang-opt{display:flex;align-items:center;gap:9px;border:1px solid #d7e2e6;border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:500;cursor:pointer;background:#fff;transition:border-color .12s,background .12s;line-height:1.2}
+  .lang-opt:hover{border-color:#9fd6e6}
+  .lang-opt input{width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:#0091C7;cursor:pointer}
+  .lang-opt:has(input:checked){border-color:#0091C7;background:#eaf6f9}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+
+  <section class="block" id="gate">
+    <div class="sec-head center">
+      <span class="eyebrow center">Order a test</span>
+      <h2>Start your order</h2>
+      <p class="bal">Enter your email to see your pricing and start your order.</p>
+    </div>
+    <div style="max-width:34rem;margin:0 auto">
+      <div class="field"><label>Your email (this is your account)</label><input id="email" type="email" placeholder="you@email.com"></div>
+      <div class="field"><label>Password <span style="color:var(--muted);font-weight:400">(8+ characters — new customers create one; returning customers sign in)</span></label><input id="pw" type="password" placeholder="Your password" autocomplete="current-password"><label style="font-weight:400;font-size:.85rem;margin-top:4px;display:block"><input type="checkbox" id="shpw" style="width:auto;margin-right:6px" onchange="document.getElementById('pw').type=this.checked?'text':'password'">Show password</label></div>
+      <p id="gerr" style="color:var(--coral);font-weight:700;display:none"></p>
+      <button class="btn btn-primary" id="lookup" style="width:100%">Sign in &amp; start my order</button>
+     </div>
+  </section>
+
+  <section class="block" id="builder" style="display:none;padding-bottom:84px">
+    <div id="tierBanner" class="callout" style="margin-bottom:1.2rem"></div>
+
+    <div class="ordgrid">
+      <div>
+        <h3 style="font-family:var(--serif);margin:0 0 .6rem">Your company &amp; contact</h3>
+        <div class="field"><label>Company name <small>(the business — shown on your certificate)</small></label><input id="company" autocomplete="organization"></div>
+        <div class="field" id="holderBox"><label>Certificate holder company <small>(optional: the client you are ordering for)</small></label><input id="certHolder" autocomplete="off" placeholder="Leave blank if the certificate is for your company">
+          <div class="row2" style="margin-top:.5rem"><div><label style="font-size:.85rem">Client email <small>(optional)</small></label><input id="certHolderEmail" type="email" autocomplete="off"></div><div style="display:flex;align-items:flex-end"><a id="ppLink" href="https://brillianceanalytics-mail.brillianceonline.workers.dev/account/partner" target="_blank" rel="noopener" style="font-size:.9rem;font-weight:700;color:var(--teal,#0b6c85)">How the Partner Program works.</a></div></div>
+          <small style="display:block;margin-top:.35rem;color:#5b6b73">Certificate #1 is issued in this company's name. For 90 days, that company orders through you.</small></div>
+        <div class="row2">
+          <div class="field"><label>Contact name <small>(the person)</small></label><input id="name" autocomplete="name"></div>
+          <div class="field"><label>Mobile (optional)</label><input id="phone" type="tel" placeholder="+1"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:400;font-size:.9rem;margin:.1rem 0 .8rem"><input type="checkbox" id="showName" style="width:16px;height:16px;flex:0 0 16px"> Show my contact name on the certificate <span style="color:var(--muted)">(off = company name only)</span></label>
+        <div style="margin:.2rem 0 1rem;border:1px solid var(--line,#e3e8ec);border-radius:10px;padding:.8rem .9rem">
+          <div style="font-weight:700;color:var(--ocean-deep)">Certificate branding &amp; contact <small style="font-weight:400;color:var(--muted)">(shown on your certificate, so your buyers see it's your COA)</small></div>
+          <div style="margin-top:.7rem;display:grid;gap:.6rem">
+            <div class="field"><label>Company address <small>(on certificate)</small></label><input id="coaAddress"></div>
+            <div class="row2">
+              <div class="field"><label>Phone <small>(on certificate)</small></label><input id="coaPhone" type="tel"></div>
+              <div class="field"><label>WhatsApp <small>(on certificate)</small></label><input id="coaWhatsapp"></div>
+            </div>
+            <div class="field"><label>Contact email <small>(on certificate)</small></label><input id="coaEmail" type="email"></div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--serif);margin:1.6rem 0 .6rem">Certificates</h3>
+        <div id="certInfo" style="border:1px solid #bfe3ee;background:#eaf6f9;border-radius:12px;padding:14px 16px;margin-bottom:.9rem">
+          <div style="font-weight:800;font-size:1rem;margin-bottom:.2rem">Certificates for your buyers</div>
+          <div style="font-size:.85rem;color:var(--muted)">When your vials arrive, you&rsquo;ll add certificates in your account for every company that buys this batch &mdash; each in its own company name. They go on the same invoice as your test, so you pay once.</div>
+        </div>
+        <div id="certSection"></div>
+
+        <h3 style="font-family:var(--serif);margin:1.6rem 0 .6rem">Batches to test</h3>
+        <div style="background:#fcf7ef;border-left:4px solid #8A5010;border-radius:8px;padding:13px 16px;margin-bottom:.9rem">
+          <div style="font-weight:800;color:#8A5010;font-size:.95rem;margin-bottom:.25rem">SAMPLE SUBMISSION REQUIREMENT</div>
+          <div style="font-size:.9rem;color:#3a4650;line-height:1.5">Send 2 vials per batch. The second vial ensures your certificate can be completed if one sample is damaged or lost in transit. Failure to send both vials may result in your order being placed on hold.</div>
+        </div>
+
+        <div class="field"><label>How many batches are you testing?</label>
+          <select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+        <div id="samples"></div>
+
+        <h3 style="font-family:var(--serif);margin:1.4rem 0 .6rem">Turnaround</h3>
+        <label class="opt"><input type="checkbox" id="rush"><span class="meta"><b>Rush processing</b><span>Prioritized in the queue</span></span><span class="p">+30%</span></label>
+
+        <div class="field"><label>Preferred payment method <small>(invoiced after we receive your product)</small></label>
+          <select id="payMethod">
+            <option value="">No preference — I'll choose on the invoice</option>
+            <option value="card">Card — Visa or Mastercard, credit or debit (adds 3%)</option>
+            <option value="wire">Bank wire (USD)</option>
+            <option value="usdt">Crypto — USDT (ERC-20)</option>
+          </select>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:.25rem">Ship your vials any time. Once we receive them, we email your invoice (from Relay Bank in the name of Brilliance Analytics). Pay in full by card — Visa or Mastercard, credit or debit, including crypto debit cards; a 3% fee applies — or by bank wire, in USD. Testing — begins after payment.</div>
+        </div>
+        <div class="field" id="promoField"><label for="promoCode">Code <small>(optional)</small></label>
+          <div style="display:flex;gap:.5rem;align-items:stretch"><input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Enter a code if you have one" style="flex:1 1 auto;min-width:0;text-transform:uppercase"><button type="button" id="promoApply" class="btn" style="flex:0 0 auto;background:#fff;color:var(--ocean-deep,#0091C7);border:1px solid var(--ocean-deep,#0091C7);padding:.55rem 1.1rem">Apply</button></div>
+          <div id="promoMsg" style="font-size:.88rem;font-weight:700;margin-top:.35rem;display:none"></div>
+        </div>
+        <div id="runBar" style="position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:center;align-items:center;gap:18px;background:rgba(255,255,255,.97);border-top:1px solid #bfe3ee;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,60,80,.10)"><span style="font-weight:700;color:#3a4650">Total so far <span id="runMeta" style="font-weight:400;color:var(--muted);font-size:.85rem"></span></span><span id="runTotal" style="font-family:var(--serif);font-size:1.5rem;color:var(--ocean-deep,#0091C7)">$0</span></div>
+        <p id="err" style="color:#8A5010;font-weight:700;margin:.8rem 0;display:none"></p>
+        <button class="btn btn-primary" id="submit" style="width:100%">Review my order</button>
+      </div>
+
+      <div>
+        <div class="summary">
+          <h3 style="font-family:var(--serif);margin-bottom:.6rem">Order summary</h3>
+          <div id="lines"></div>
+          <div class="tot"><span>Total</span><span id="total">—</span></div>
+          <p style="font-size:.8rem;color:var(--muted);margin-top:.7rem">Priced live from your account. You arrange shipping of your vials to our intake address.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="review" style="display:none">
+    <div class="sec-head center"><span class="eyebrow center">One last look</span><h2>Review your order</h2><p class="bal">Check everything below. Nothing is placed until you press &ldquo;Place my order&rdquo;.</p></div>
+    <div id="reviewBody" style="max-width:46rem;margin:0 auto"></div>
+  </section>
+
+  <section class="block" id="confirm" style="display:none">
+    <div class="sec-head center">
+      <span class="eyebrow center">Order received</span>
+      <h2 style="text-align:center;margin:0 0 .5rem">You&rsquo;re all set<span id="cname"></span>.</h2>
+      <div style="text-align:center;margin:0 0 .9rem"><div style="font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem">Your order number</div><div id="cref" style="font-weight:800;font-size:1.4rem;letter-spacing:.06em;color:var(--ocean-deep,#0b6c85)"></div></div>
+      <p class="bal">We emailed your confirmation. Print the slip below, put it <b>inside the box</b>, and ship your sample.</p>
+    </div>
+    <div class="callout noprint" style="max-width:36rem;margin:0 auto 1rem;background:#eaf7ea;text-align:center"><b>✓ Receipt sent.</b> A confirmation and receipt have been emailed to <b id="emailedTo"></b>. Please check your inbox (and spam).</div>
+    <div style="text-align:center;margin-bottom:1rem" class="noprint">
+      <a id="cboffice" href="https://brillianceanalytics-mail.brillianceonline.workers.dev/account" class="btn btn-primary" style="display:none;background:#1f7a5a">Go to my back office &rarr;</a>
+      <button class="btn btn-primary" onclick="window.print()">🖨 Print slip &amp; label</button>
+      <a href="/" class="btn btn-ghost">Done</a>
+    </div>
+    <div class="slip" id="slip">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ocean-deep);padding-bottom:.6rem">
+        <div><div style="font-family:var(--serif);font-size:1.8rem;color:var(--ocean-deep)">Brilliance</div>
+          <div style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Analytics</div></div>
+        <div style="text-align:right"><div style="font-size:.75rem;color:var(--muted)">SAMPLE PACKING SLIP</div>
+          <div style="font-family:var(--serif);font-size:1.4rem;color:var(--ink)" id="sref"></div></div>
+      </div>
+      <h2 style="margin:.9rem 0 .3rem">Include this slip inside your package</h2>
+      <div class="kv" id="slipkv"></div>
+      <div id="sliptbl"></div>
+      <div class="label">
+        <div style="font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase">Ship to</div>
+        <div class="to" id="shipto">See your confirmation email for the intake address.</div>
+        <div style="margin-top:.6rem;font-size:.85rem;color:var(--muted)">Return reference (write on the outside of the box): <b id="sref3"></b></div>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:.9rem">Use a tracked courier (FedEx/UPS). Pad each vial so it can&rsquo;t move. After you ship, reply to your confirmation email with the tracking number.</p>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/app.js"></script>
+<script>
+(function(){
+  var FIRST=245, TIERS=[[1,245]];
+  var ADD={ph:33,heavyMetals:193,endotoxin:220,sterility:275,capsuleExtraction:55,bacWater:165};
+  var LABEL={ph:"pH Test",heavyMetals:"Heavy Metals",endotoxin:"Endotoxin Testing",sterility:"Sterility Testing",capsuleExtraction:"Capsule / Tablet Extraction",bacWater:"Bacteriostatic Water / Benzyl Alcohol Analysis"};
+  var NOTE={};
+  var ADDORDER=["ph","heavyMetals","endotoxin","sterility","capsuleExtraction","bacWater"];
+  var ACCT=null;
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  // fill in what the account already has: the company name is the account's name and stays fixed on its own certificate; the contact name can be changed
+  function prefill(j){ try{
+    var co=$('#company'), nm=$('#name');
+    if(j&&j.company&&co){ co.value=j.company; co.readOnly=true; co.style.background='#f1f5f6'; co.style.color='#3a4650';
+      if(!$('#coNote')){ var n=document.createElement('div'); n.id='coNote'; n.style.cssText='font-size:.78rem;color:var(--muted);margin-top:.25rem'; n.textContent='This is the company name on this account. It stays the same on the account\u2019s own certificate. Certificates for other companies carry their own names.'; co.parentNode.appendChild(n); } }
+    if(j&&j.name&&nm&&!nm.value.trim()) nm.value=j.name;
+    [['phone','#phone'],['coaAddress','#coaAddress'],['coaPhone','#coaPhone'],['coaEmail','#coaEmail'],['coaWhatsapp','#coaWhatsapp']].forEach(function(p){var el=$(p[1]);if(j&&j[p[0]]&&el&&!el.value.trim())el.value=j[p[0]];});
+  }catch(e){} }
+  var money=function(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2})};
+  function reportPriceAt(nth){for(var i=0;i<TIERS.length;i++)if(nth>=TIERS[i][0])return TIERS[i][1];return 245;}
+  function qty(){return parseInt($('#qty').value,10)||1;}
+
+  var COMPOUNDS=["5-Amino-1MQ","Acetic Acid Solution","Adipotide","AHK-Cu","AICAR","AOD-9604","ARA-290","Argireline (Acetyl Hexapeptide-8)","Bacteriostatic Water","Benzyl Alcohol 0.9%","BPC-157","BPC-157 + TB-500","Cagrilintide","Cagrilintide + Semaglutide","Cerebrolysin","CJC-1295 + Ipamorelin","CJC-1295 with DAC","CJC-1295 without DAC","Dihexa","DSIP","Epitalon","Follistatin (FST-344)","FOXO4","GHK","GHK-Cu","GHRP-2","GHRP-6","Glow (BPC-157 + TB-500 + GHK-Cu)","Glutathione","Gonadorelin","HCG","Hexarelin","HGH","HMG","Humanin","IGF-1 DES","IGF-1 LR3","Ipamorelin","Kisspeptin-10","Klow (BPC-157 + TB-500 + GHK-Cu + KPV)","KPV","L-Carnitine","Larazotide","Lemon Bottle","Lipo-C","Liraglutide","LL-37","Matrixyl","Mazdutide","Melanotan I","Melanotan II","MGF","MK-677 (Ibutamoren)","MOTS-c","NAD+","Oxytocin","P21","PEG-MGF","Pentosan Polysulfate","Pinealon","PT-141","Retatrutide","Selank","Semaglutide","Semax","Sermorelin","SLU-PP-332","Snap-8","SS-31","Survodutide","TB-500","Tesamorelin","Thymalin","Thymosin Alpha-1","Thymulin","Tirzepatide","VIP"];   /* Dec 4 2026 (Krisstael): her suppliers' price lists plus the earlier names, A to Z; Other at the bottom */
+  function compoundSelect(){var h='<select class="s-name"><option value="">— Select compound —</option>';
+    COMPOUNDS.forEach(function(c){h+='<option value="'+c+'">'+c+'</option>';});
+    h+='<option value="__other">Other (not listed — enter manually)</option></select>';return h;}
+
+  function testRows(){
+    var h='<div style="font-weight:800;font-size:.72rem;letter-spacing:.08em;color:var(--ocean-deep);margin:.7rem 0 .3rem">SELECT TESTS</div>';
+    h+='<label class="opt sel t-row" data-test="purity" title="Included on every batch — the base analysis"><input type="checkbox" class="t-purity" checked disabled><span class="meta"><b>Base test — purity, content &amp; identity (MS)</b> <span style="color:var(--muted);font-size:.8rem">(included)</span></span><span class="p base">—</span></label>';
+    ADDORDER.forEach(function(k){
+      h+='<label class="opt t-row" data-test="'+k+'"><input type="checkbox"><span class="meta"><b>'+LABEL[k]+'</b>'+(NOTE[k]?' <span style="color:var(--muted);font-size:.8rem">('+NOTE[k]+')</span>':'')+'</span><span class="p">+'+money(ADD[k])+'</span></label>';
+    });
+    h+='<div class="s-sub" style="text-align:right;font-weight:700;margin-top:.3rem;color:var(--ocean-deep)">Subtotal: —</div>';
+    return h;
+  }
+
+  var COALANGS={es:"Spanish (Español)",pt:"Portuguese (Português)",zh:"Chinese, Simplified (中文)",ja:"Japanese (日本語)",fr:"French (Français)",ko:"Korean (한국어)",hi:"Hindi (हिन्दी)",vi:"Vietnamese (Tiếng Việt)",th:"Thai (ไทย)"};
+  var COA_TFEE=5;
+  function coaLangField(){
+    var boxes='';
+    for(var k in COALANGS){boxes+='<label class="lang-opt"><input type="checkbox" class="s-coalang" value="'+k+'"><span>'+COALANGS[k]+'</span></label>';}
+    return '<div class="field" style="margin:.6rem 0 0"><label>Certificate languages (optional — +$'+COA_TFEE+' each)</label>'
+      +'<div class="lang-grid">'+boxes+'</div>'
+      +'<div style="font-size:.78rem;color:var(--muted);margin-top:.35rem">English is always included and remains the authoritative version. Each language you pick adds a separate live certificate with the same result — generated automatically.</div></div>';
+  }
+  function hesc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function peptideNames(){var out=[];$$('.samplecard').forEach(function(c,i){var sel=$('.s-name',c)?$('.s-name',c).value:'';var nm=sel==='__other'?($('.s-other',c)?$('.s-other',c).value.trim():''):sel;out.push(nm||('Peptide '+(i+1)));});return out;}
+  function certCoOpts(sel){var links=(ACCT&&ACCT.cobrandLinks)||[];var broker=((ACCT&&ACCT.company)||'').trim().toLowerCase();var o='<option value="">— choose a company —</option>';links.forEach(function(l){if((l.company_name||'').trim().toLowerCase()===broker)return;o+='<option value="'+l.id+'"'+(l.id===sel?' selected':'')+'>'+hesc(l.company_name)+'</option>';});o+='<option value="__new">+ Add a new company\u2026</option>';return o;}
+  function buildCertPk(block){var fee=(ACCT&&ACCT.cobrandFee)||75;var names=peptideNames();var prev={};block.querySelectorAll('.cpkbox').forEach(function(b){if(b.checked)prev[b.getAttribute('data-idx')]=1;});var seed=block._seed;
+    var h='<div style="font-size:.78rem;font-weight:700;margin:.5rem 0 .3rem">This company gets a $'+fee+' certificate for:</div>';
+    var seenN=(typeof block._n==='number')?block._n:0;names.forEach(function(nm,i){var on=(seed?seed.indexOf(i)>-1:(i>=seenN?true:prev[i]===1));h+='<label style="display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin:.2rem 0"><input type="checkbox" class="cpkbox" data-idx="'+i+'"'+(on?' checked':'')+' style="width:18px;height:18px;flex:0 0 auto"> '+hesc(nm)+'</label>';});
+    block.querySelector('.cpk').innerHTML=h;block._seed=null;block._n=names.length;block.querySelectorAll('.cpkbox').forEach(function(b){b.addEventListener('change',calc);});}
+  function addCertCo(seedId,seedIdx){var wrap=$('#certCos');if(!wrap)return;var d=document.createElement('div');d.className='certco';d._seed=seedIdx||(peptideNames().length===1?[0]:null);
+    d.style.cssText='border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem;background:#fff';
+    d.innerHTML='<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><select class="cco" style="flex:1 1 220px;padding:9px 11px;border:1px solid var(--line);border-radius:9px">'+certCoOpts(seedId||'')+'</select><button type="button" class="rmco" style="border:1px solid #cfd8dc;background:#fff;color:#44545a;border-radius:8px;padding:7px 11px;font-size:.8rem;cursor:pointer">Remove</button></div><div class="cpk"></div>';
+    var nf=document.createElement('div');nf.className='ccnew';nf.style.cssText='display:none;margin:.7rem 0 .2rem;padding:.8rem;border:1px dashed #9fd3e0;border-radius:10px;background:#f5fbfc';
+    var inp='width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;margin-top:3px';
+    nf.innerHTML='<div style="font-weight:700;margin-bottom:.4rem">Company details for this certificate</div>'
+      +'<label style="display:block;font-size:.82rem;font-weight:700;margin:.35rem 0">Company name \u2014 as it should print on the certificate<input class="n-co" style="'+inp+'"></label>'
+      +'<label style="display:block;font-size:.82rem;font-weight:700;margin:.35rem 0">Contact name<input class="n-cn" style="'+inp+'"></label>'
+      +'<label style="display:block;font-size:.82rem;font-weight:700;margin:.35rem 0">Contact email <span style="font-weight:400;color:#6b7280">(we email them their certificate)</span><input class="n-em" type="email" style="'+inp+'"></label>'
+      +'<label style="display:block;font-size:.82rem;font-weight:700;margin:.35rem 0">Country the company is registered in<input class="n-ct" style="'+inp+'"></label>'
+      +'<label style="display:block;font-size:.82rem;font-weight:700;margin:.35rem 0">Business registration / tax ID number<input class="n-id" style="'+inp+'"></label>'
+      +'<label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.82rem;font-weight:400;margin:.5rem 0"><input type="checkbox" class="n-ok" style="width:18px;height:18px;flex:0 0 auto;margin-top:2px"> <span>I certify that this information is correct, that this company sells the same physical batch I am having tested, and that this company will send Brilliance Analytics one vial of that batch within 2 weeks of a request, at no cost to Brilliance Analytics.</span></label>'
+      +'<div class="n-msg" style="color:#8A5010;font-weight:700;font-size:.85rem;margin:.3rem 0;display:none"></div>'
+      +'<button type="button" class="n-save" style="background:var(--ocean-deep,#0091C7);color:#fff;border:none;border-radius:9px;padding:9px 16px;font-weight:700;font-size:.85rem;cursor:pointer">Save this company</button> '
+      +'<button type="button" class="n-cancel" style="background:#fff;color:#44545a;border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:.85rem;cursor:pointer">Cancel</button>';
+    d.insertBefore(nf,d.querySelector('.cpk'));
+    wrap.appendChild(d);buildCertPk(d);
+    var sel=d.querySelector('.cco');
+    sel.addEventListener('change',function(){ if(sel.value==='__new'){ sel.value=''; nf.style.display='block'; var f=nf.querySelector('.n-co'); if(f)f.focus(); } calc(); });
+    if(!seedId&&!((ACCT&&ACCT.cobrandLinks)||[]).filter(function(l){return (l.company_name||'').trim().toLowerCase()!==((ACCT&&ACCT.company)||'').trim().toLowerCase();}).length){nf.style.display='block';}   // no saved companies yet: go straight to the details
+    nf.querySelector('.n-cancel').addEventListener('click',function(){nf.style.display='none';});
+    nf.querySelector('.n-save').addEventListener('click',function(){
+      var m=nf.querySelector('.n-msg'),btn=this,v=function(c){return nf.querySelector(c).value.trim();};
+      var say=function(x){m.textContent=x;m.style.display='block';};
+      m.style.display='none';
+      if(!v('.n-co')||!v('.n-cn')||!v('.n-em')||!v('.n-ct')||!v('.n-id')){say('Please fill in all five boxes.');return;}
+      if(!nf.querySelector('.n-ok').checked){say('Please tick the box to certify this information.');return;}
+      btn.disabled=true;btn.textContent='Saving\u2026';
+      fetch(BT.worker+'/api/cobrand-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ACCT.email,token:ACCT.session||'',adminKey:(window.BA_OWNER?window.BA_OWNER.key:''),company:v('.n-co'),contact_name:v('.n-cn'),contact_email:v('.n-em'),country:v('.n-ct'),regid:v('.n-id'),certify:true})})
+        .then(function(r){return r.json();})
+        .then(function(j){btn.disabled=false;btn.textContent='Save this company';
+          if(!j||!j.ok||!j.id){say((j&&j.error)||'That company was not saved. Please try again.');return;}
+          ACCT.cobrandLinks=ACCT.cobrandLinks||[]; if(!ACCT.cobrandLinks.some(function(l){return l.id===j.id;})) ACCT.cobrandLinks.push({id:j.id,company_name:j.company});
+          $$('.certco .cco').forEach(function(s2){var keep=s2.value;s2.innerHTML=certCoOpts(keep);});
+          sel.innerHTML=certCoOpts(j.id); nf.style.display='none'; nf.querySelectorAll('input').forEach(function(i){if(i.type==='checkbox')i.checked=false;else i.value='';}); calc();})
+        .catch(function(){btn.disabled=false;btn.textContent='Save this company';say('That company was not saved. Please try again.');});
+    });
+    d.querySelector('.rmco').addEventListener('click',function(){d.remove();var cc=$('#certCount');if(cc)cc.value=String($$('.certco').length);calc();});
+    return d;}
+  function rebuildCertSection(){var sec=$('#certSection');if(!sec)return;var links=(ACCT&&ACCT.cobrandLinks)||[];
+    var open=!!(ACCT&&(ACCT.certUnlocked||links.length)); var info=$('#certInfo'); if(info) info.style.display=open?'none':'';
+    if(!open){sec.innerHTML='';return;}
+    var fee=(ACCT&&ACCT.cobrandFee)||75;
+    if(!$('#certCos')){sec.innerHTML='<div style="border:1px solid #cfe6ec;border-radius:12px;padding:1rem;margin:.2rem 0 1rem;background:#f5fbfc"><div style="font-weight:800;color:var(--ocean-deep,#0091C7)">Certificates for other companies <span style="font-weight:400;color:var(--muted);font-size:.85rem">($'+fee+' each, as many as you like)</span></div><div style="font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem">Your own certificate is already included. Add a certificate for each company that buys this batch: choose how many, enter each company, and each one gets a certificate for every batch on this order (untick any batch it should not cover).</div><label style="display:block;font-weight:700;font-size:.9rem;margin:.2rem 0 .3rem">How many other companies get a certificate?</label><select id="certCount" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin-bottom:.8rem"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select><div id="certCos"></div></div>';
+      $('#certCount').addEventListener('change',function(){var n=parseInt(this.value,10)||0;var bl=$$('.certco');while(bl.length<n){addCertCo();bl=$$('.certco');}while(bl.length>n){bl[bl.length-1].remove();bl=$$('.certco');}calc();});}
+    $$('.certco',sec).forEach(function(b){buildCertPk(b);});}
+  function renderSamples(){
+    var ctl=document.getElementById('cobrandTopLink'); if(ctl) ctl.href=BT.worker+'/cobrand-request'+((window.ACCT&&ACCT.email)?('?e='+encodeURIComponent(ACCT.email)):'');
+    var sf=document.getElementById('splitField'); if(sf) sf.style.display=(window.ACCT&&ACCT.firstEligible)?'block':'none';
+    var n=qty(), host=$('#samples'); if($$('.samplecard',host).length===n) return;
+    host.innerHTML='';
+    for(var i=1;i<=n;i++){var d=document.createElement('div');d.className='samplecard';
+      d.style.cssText='border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.9rem;background:#fff';
+      d.innerHTML='<b style="font-size:.85rem;color:var(--ocean-deep)">Batch '+i+'</b>'
+        +'<div class="field" style="margin:.5rem 0 0"><label>Compound</label>'+compoundSelect()+'</div>'
+        +'<div class="field s-other-wrap" style="margin:.6rem 0 0;display:none"><label>Enter compound name</label><input class="s-other" placeholder="e.g. My Custom Peptide"></div>'
+        +'<div class="field" style="margin:.6rem 0 0"><label>Your batch number</label><input class="s-batch" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="The number you use for this batch"><div style="font-size:.8rem;color:#5b6b70;margin-top:.3rem">You choose it. It is shown on your certificate for this batch.</div></div>'
+        +'<div class="field" style="margin:.6rem 0 0"><label>Amount (mg)</label><input class="s-amt" type="number" min="0" step="any" inputmode="decimal"></div>'
+        +'<div class="s-twovial" style="display:flex;align-items:flex-start;gap:8px;margin:.7rem 0 0;font-size:.85rem;background:#fcf7ef;border-left:3px solid #8A5010;border-radius:6px;padding:8px 11px"><span style="font-weight:800;color:#8A5010;white-space:nowrap;margin-right:6px">Required:</span><span style="color:#3a4650">Send <b>2 vials</b> of this peptide — one for testing, one kept sealed in case the first is damaged or lost in transit.</span></div>'
+        +'<div class="field" style="margin:.6rem 0 0"><label>Special instructions / notes for the lab (optional)</label><textarea class="s-notes" rows="2" placeholder="Any specific testing requests or notes…"></textarea></div>'
+        +coaLangField()
+        +testRows();
+      host.appendChild(d);
+      d.querySelectorAll('.s-coalang').forEach(function(cl){cl.addEventListener('change',calc);});
+      var sel=d.querySelector('.s-name');
+      sel.addEventListener('change',function(){this.closest('.samplecard').querySelector('.s-other-wrap').style.display=this.value==='__other'?'block':'none';rebuildCertSection();});
+      // test row toggles
+      $$('.t-row',d).forEach(function(l){ l.addEventListener('click',function(e){ var inp=$('input',l); if(e.target.tagName!=='INPUT')inp.checked=!inp.checked;
+        // add-ons that require purity force purity on
+        var k=l.getAttribute('data-test');
+        if(k==='content' && inp.checked){ var pr=$('.t-purity',d); pr.checked=true; pr.closest('.t-row').classList.add('sel'); }
+        l.classList.toggle('sel', inp.checked); calc(); }); });
+    }
+    rebuildCertSection();
+  }
+
+  document.addEventListener('change',function(e){if(e.target&&e.target.name==='coaBrand')calc();});
+  var PROMO=null;
+  function promoSay(t,good){var m=$('#promoMsg');if(!m)return;m.textContent=t||'';m.style.color=good?'#0b7a6b':'#8A5010';m.style.display=t?'block':'none';}
+  function promoTyped(){var i=$('#promoCode');return i?i.value.replace(/\s+/g,'').toUpperCase():'';}
+  function promoCheck(done){
+    var code=promoTyped(), b=$('#promoApply');
+    if(!code){PROMO=null;promoSay('');calc();if(done)done(true);return;}
+    if(PROMO&&PROMO.code===code){if(done)done(true);return;}
+    if(!ACCT||!ACCT.email){promoSay('Please look up your account first.');if(done)done(false);return;}
+    if(b){b.disabled=true;}
+    fetch(BT.worker+'/api/promo-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ACCT.email,code:code})})
+      .then(function(r){return r.json();}).catch(function(){return null;})
+      .then(function(d){if(b)b.disabled=false;
+        if(d&&d.ok){PROMO={code:d.code,amount:d.amount,label:d.label};promoSay('Code applied.',true);calc();if(done)done(true);}
+        else{PROMO=null;promoSay((d&&d.error)||'That code could not be checked. Please try again.');calc();if(done)done(false);}});
+  }
+  function calc(){
+    var pfd=$('#promoField'); if(pfd) pfd.style.display=(ACCT&&ACCT.lifetimeVials>0)?'none':'';
+    var prior=ACCT?ACCT.lifetimeVials:0, used=ACCT?ACCT.firstVialUsed:true, promo=(ACCT&&ACCT.promo)?ACCT.promo.rate:0;
+    var credit=(ACCT&&ACCT.credit)||0, tb=(ACCT&&ACCT.tierBase)||0;
+    var cards=$$('.samplecard'); var rush=$('#rush').checked;
+    var purityTotal=cards.filter(function(c){return $('.t-purity',c).checked;}).length;
+    var newMfr=(!promo && prior===0 && cards.length>=10);
+    var fee=(ACCT&&ACCT.cobrandFee)||75;
+    // second-company certs per peptide index, from the company checklist section
+    var certByIdx={}; $$('.certco').forEach(function(bl){if(!$('.cco',bl)||!$('.cco',bl).value)return;bl.querySelectorAll('.cpkbox:checked').forEach(function(cb){var ix=+cb.getAttribute('data-idx');certByIdx[ix]=(certByIdx[ix]||0)+1;});});
+    var pIdx=0, total=0, addTotal=0, baseTotal=0, cobrandTotal=0, transTotal=0, firstShown=false;
+    cards.forEach(function(c,ci){
+      var purity=$('.t-purity',c).checked;
+      var base=0, first=false;
+      if(purity){ var nth=prior+pIdx+1; first=(!(ACCT&&ACCT.refRate) && !used && prior===0 && pIdx===0 && purityTotal>=3 && purityTotal<=6);
+        base=(ACCT&&ACCT.refRate)?ACCT.refRate:(first?FIRST:(promo?promo:(newMfr?200:reportPriceAt(nth-tb+credit)))); if(first)firstShown=true; pIdx++; }
+      var add=0; ADDORDER.forEach(function(k){ if($('.t-row[data-test="'+k+'"] input',c).checked) add+=ADD[k]; });
+      var cob=(certByIdx[ci]||0)*fee;
+      var nLang=c.querySelectorAll('.s-coalang:checked').length; var tr=nLang*COA_TFEE;
+      $('.base',c).textContent = purity ? money(base) : '$0';
+      $('.s-sub',c).textContent='Subtotal: '+money(base+add+cob+tr);
+      baseTotal+=base; addTotal+=add; cobrandTotal+=cob; transTotal+=tr; total+=base+add;
+    });
+    var sub=total;
+    if(rush) total*=1.3;
+    total+=cobrandTotal+transTotal;                        // second-certificate + translation fees are flat, not rushed
+    var lines='<div class="line"><span>Batch test ('+pIdx+' batch'+(pIdx===1?'':'es')+')</span><span>'+money(baseTotal)+'</span></div>';
+    if(addTotal) lines+='<div class="line"><span>Add-on tests</span><span>'+money(addTotal)+'</span></div>';
+    if(rush) lines+='<div class="line"><span>Rush (+30%)</span><span>'+money((sub*1.3)-sub)+'</span></div>';
+    if(cobrandTotal) lines+='<div class="line"><span>Certificates for other companies</span><span>'+money(cobrandTotal)+'</span></div>';
+    if(transTotal) lines+='<div class="line"><span>Certificate languages</span><span>'+money(transTotal)+'</span></div>';
+    var promoOn=false;
+    if(PROMO&&pIdx>0&&total>0){ promoOn=true; var pd=Math.min(PROMO.amount,total); total-=pd; lines+='<div class="line"><span>'+PROMO.label+'</span><span>&minus;'+money(pd)+'</span></div>'; }
+    $('#lines').innerHTML=lines; $('#total').textContent=money(total);
+    var rt=$('#runTotal'); if(rt){ rt.textContent=money(total); var nc=0; $$('.certco').forEach(function(bl){if($('.cco',bl)&&$('.cco',bl).value)nc+=bl.querySelectorAll('.cpkbox:checked').length;}); var rm=$('#runMeta'); if(rm) rm.textContent='('+pIdx+' batch'+(pIdx===1?'':'es')+(nc?', '+nc+' certificate'+(nc===1?'':'s')+' for other companies':'')+')'; }
+    return {total:total,addPart:Math.round(addTotal*(rush?1.3:1)*100)/100,promo:promoOn};
+  }
+
+  $('#qty').addEventListener('change',function(){renderSamples();calc();});
+  $('#rush').addEventListener('change',calc);
+  $('#promoApply').addEventListener('click',function(){promoCheck();});
+  $('#promoCode').addEventListener('input',function(){if(PROMO&&PROMO.code!==promoTyped()){PROMO=null;promoSay('');calc();}});
+  $('#promoCode').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();promoCheck();}});
+
+  $('#lookup').addEventListener('click',function(){
+    var g=$('#gerr'); g.style.display='none';
+    var email=$('#email').value.trim();
+    if(!/.+@.+\..+/.test(email)){g.textContent='Enter a valid email to continue.';g.style.display='block';return;}
+    var btn=this; btn.disabled=true; btn.textContent='Looking up…';
+    var pw=$('#pw').value;
+    function tier(session,newPw){
+      return fetch(BT.worker+'/api/tier?email='+encodeURIComponent(email)+(session?'&token='+encodeURIComponent(session):'')+(function(){try{var r=new URLSearchParams(location.search).get('ref')||localStorage.getItem('ba_ref')||'';return r?'&ref='+encodeURIComponent(r):'';}catch(e){return '';}})(),{headers:(window.BA_OWNER?{'x-owner-key':window.BA_OWNER.key}:{})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        ACCT={email:email,session:session||'',newPassword:newPw||'',lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:j.cobrandLinks||[],certUnlocked:!!j.certUnlocked,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||""};
+        var b=$('#tierBanner');
+        if(ACCT.promo){
+          b.innerHTML='<b>Wholesale rate active.</b> '+money(ACCT.promo.rate)+'/test. Keep testing 10+ vials a month to hold it.';
+        } else {
+          var priceNext=(typeof j.priceNext==='number')?j.priceNext:reportPriceAt(ACCT.lifetimeVials+1);
+          b.innerHTML=(ACCT.found?'<b>Welcome back.</b> You\u2019ve tested <b>'+ACCT.lifetimeVials+'</b> batch'+(ACCT.lifetimeVials===1?'':'es')+'. Your test price is <b>'+money(priceNext)+'</b>.'
+            :'<b>New account.</b> Testing is <b>'+money(ACCT.refRate||245)+'</b>/test — purity, content and identity by mass spectrometry, all included.')
+            +'';
+        }
+        prefill(j);
+        $('#gate').style.display='none'; $('#builder').style.display='block'; renderSamples(); calc(); window.scrollTo(0,0);
+      });
+    }
+    function fail(){g.textContent='Could not reach pricing — try again.';g.style.display='block';btn.disabled=false;btn.textContent='Sign in & start my order';}
+    function reset(){btn.disabled=false;btn.textContent='Sign in & start my order';}
+    if(window.BA_OWNER){ tier('','').catch(fail); return; }   // owner console: no client password needed
+    if(!pw||pw.length<8){g.textContent='Enter your password. New here? Create one — at least 8 characters.';g.style.display='block';reset();return;}
+    // does this account already exist, and does it have a password yet?
+    fetch(BT.worker+'/api/tier?email='+encodeURIComponent(email)).then(function(r){return r.json();}).then(function(info){
+      if(info&&info.found&&info.hasPw){
+        // returning with a password: must sign in
+        fetch(BT.worker+'/api/pwlogin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw})})
+          .then(function(r){return r.json();})
+          .then(function(d){ if(d&&d.ok&&d.token){ tier(d.token,'').catch(fail); } else { g.textContent='That password doesn’t match this email. Forgot it? Reset it at the sign-in page.'; g.style.display='block'; reset(); } })
+          .catch(fail);
+      } else {
+        // new account, or an older account without a password yet: this password sets and protects it
+        tier('',pw).catch(fail);
+      }
+    }).catch(fail);
+  });
+  $('#email').addEventListener('keydown',function(e){if(e.key==='Enter')$('#lookup').click();});
+
+  $('#submit').addEventListener('click',function(){
+    var e=$('#err'); e.style.display='none';
+    var pc=promoTyped(); if(ACCT&&pc&&!(PROMO&&PROMO.code===pc)){ promoCheck(function(ok){ if(ok){$('#submit').click();return;} e.textContent='The code in the Code box was not applied. Correct it or clear the box, then press Review my order again.';e.style.display='block';var pf=$('#promoCode');if(pf)pf.scrollIntoView({behavior:'smooth',block:'center'}); }); return; }
+    if(!ACCT){e.textContent='Please look up your account first.';e.style.display='block';return;}
+    if(!$('#name').value.trim()){e.textContent='One thing is missing: type your name in the "Contact name" box above, then press Review my order again.';e.style.display='block';var nf=$('#name');nf.style.borderColor='#8A5010';nf.style.boxShadow='0 0 0 3px rgba(138,80,16,.18)';nf.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){nf.focus();},350);nf.addEventListener('input',function(){nf.style.borderColor='';nf.style.boxShadow='';e.style.display='none';},{once:true});return;}
+    var name=$('#name').value.trim();
+    // collect second-company assignments by peptide index
+    var certIdxMap={}; $$('.certco').forEach(function(bl){var id=$('.cco',bl)?$('.cco',bl).value:'';if(!id)return;bl.querySelectorAll('.cpkbox:checked').forEach(function(cb){var ix=+cb.getAttribute('data-idx');(certIdxMap[ix]=certIdxMap[ix]||[]).push(id);});});
+    var samples=$$('.samplecard').map(function(c,ci){
+      var sel=$('.s-name',c).value; var nm=sel==='__other'?$('.s-other',c).value.trim():sel;
+      var amt=parseFloat($('.s-amt',c).value)||0;
+      var addons={}; ADDORDER.forEach(function(k){addons[k]=$('.t-row[data-test="'+k+'"] input',c).checked;});
+      var purity=$('.t-purity',c).checked;
+      var anyTest=purity||ADDORDER.some(function(k){return addons[k];});
+      var clangs=Array.prototype.map.call(c.querySelectorAll('.s-coalang:checked'),function(x){return x.value;});
+      return {name:nm,lot:($('.s-batch',c)?$('.s-batch',c).value:'').replace(/\s+/g,' ').trim().toUpperCase(),amount:amt,notes:$('.s-notes',c).value.trim(),purity:purity,addons:addons,cobrandIds:(certIdxMap[ci]||[]),coaLangs:clangs,_any:anyTest};});
+    if(samples.some(function(s){return !s.name;})){e.textContent='Select or enter a compound for each batch.';e.style.display='block';return;}
+    var badB=-1,why='';samples.forEach(function(x,i){if(badB>-1)return;if(!x.lot){badB=i;why='Batch '+(i+1)+' needs your batch number. Type the number you use for that batch.';}else if(!/^[A-Z0-9][A-Z0-9 ._\/#-]{0,29}$/.test(x.lot)){badB=i;why='Batch '+(i+1)+': the batch number can use letters, numbers, spaces, dashes, dots and slashes only.';}else{for(var j=0;j<i;j++){if(samples[j].lot===x.lot&&samples[j].name===x.name){badB=i;why='Batches '+(j+1)+' and '+(i+1)+' are the same compound with the same batch number. Each batch needs its own number.';}}}});
+    if(badB>-1){e.textContent=why;e.style.display='block';var bf=$$('.samplecard')[badB]?$('.s-batch',$$('.samplecard')[badB]):null;if(bf){bf.style.borderColor='#8A5010';bf.scrollIntoView({behavior:'smooth',block:'center'});bf.addEventListener('input',function(){bf.style.borderColor='';},{once:true});}return;}
+    if(samples.some(function(s){return !(s.amount>0);})){e.textContent='Enter the amount (mg) for each batch.';e.style.display='block';return;}
+    if(samples.some(function(s){return !s._any;})){e.textContent='Select at least one test for each batch.';e.style.display='block';return;}
+    var badCert=null; $$('.certco').forEach(function(bl,bi){ if(badCert) return; var id=$('.cco',bl)?$('.cco',bl).value:''; if(!id){badCert='Certificate '+(bi+1)+' has no company yet. Save its company details, or lower the number of certificates.';return;} if(!bl.querySelectorAll('.cpkbox:checked').length){badCert='Certificate '+(bi+1)+': tick at least one batch for that company, or lower the number of certificates.';} });
+    if(badCert){e.textContent=badCert;e.style.display='block';var cs=$('#certSection');if(cs)cs.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    var c=calc();
+    var payload={email:ACCT.email,adminKey:(window.BA_OWNER?window.BA_OWNER.key:''),token:(ACCT&&ACCT.session)||'',password:(ACCT&&ACCT.newPassword)||'',name:name,showNameOnCoa:($('#showName')?$('#showName').checked:false),phone:$('#phone').value.trim(),company:$('#company').value.trim(),certHolder:($('#certHolder')?$('#certHolder').value.trim():''),certHolderEmail:($('#certHolderEmail')?$('#certHolderEmail').value.trim():''),referral:(function(){try{return new URLSearchParams(location.search).get('ref')||localStorage.getItem('ba_ref')||'';}catch(e){return '';}})(),rush:$('#rush').checked,
+      lang:(function(){try{return localStorage.getItem('ba_lang')||'';}catch(e){return '';}})(),
+      coaBrandMode:((document.querySelector('input[name="coaBrand"]:checked')||{}).value||'cobrand'),
+      payMethod:($('#payMethod')?$('#payMethod').value:''),
+      promoCode:(PROMO?PROMO.code:''),
+      splitOptIn:true,
+      coaAddress:($('#coaAddress')?$('#coaAddress').value.trim():''),coaPhone:($('#coaPhone')?$('#coaPhone').value.trim():''),coaEmail:($('#coaEmail')?$('#coaEmail').value.trim():''),coaWhatsapp:($('#coaWhatsapp')?$('#coaWhatsapp').value.trim():''),
+      samples:samples.map(function(s){return {name:s.name,lot:s.lot,amount:s.amount,notes:s.notes,purity:s.purity,addons:s.addons,cobrandIds:s.cobrandIds||[],coaLangs:s.coaLangs||[]};})};
+    // ---- review step: nothing is placed until the client confirms ----
+    var co=$('#company').value.trim(), names=samples.map(function(x){return x.name;});
+    var linkName=function(id){var l=((ACCT&&ACCT.cobrandLinks)||[]).filter(function(x){return x.id===id;})[0];return l?l.company_name:'';};
+    var certRows=[]; $$('.certco').forEach(function(bl){var id=$('.cco',bl).value;bl.querySelectorAll('.cpkbox:checked').forEach(function(cb){certRows.push({company:linkName(id),batch:names[+cb.getAttribute('data-idx')]||''});});});
+    var fee=(ACCT&&ACCT.cobrandFee)||75, pm=payload.payMethod, pre=c.total, house=!!(ACCT&&ACCT.house);
+    var feeAmt=pm==='card'?Math.round(pre*0.03*100)/100:(pm==='wire'?5:0), grand=Math.round((pre+feeAmt)*100)/100;
+    var addPart=Math.min(pre,c.addPart||0), noDep=true; /* Dec 2 2026: every order is paid in full; the owner gives a split only when she chooses */
+    var depBase=Math.min(pre,Math.round((addPart+0.85*(pre-addPart))*100)/100);
+    var dep=pm==='card'?Math.round(depBase*1.03*100)/100:depBase, bal=Math.round((grand-dep)*100)/100;
+    var m2=function(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
+    var card='border:1px solid var(--line,#e3e8ec);border-radius:12px;background:#fff;padding:1rem 1.1rem;margin:0 0 1rem';
+    var hd='font-family:var(--serif);font-size:1.15rem;margin:0 0 .5rem';
+    var h='<div style="'+card+'"><div style="'+hd+'">Your company</div>'
+      +'<div style="font-size:.85rem;color:var(--muted)">Name on your certificate</div><div style="font-weight:800;font-size:1.1rem">'+hesc(co||'(no company name entered)')+'</div>'
+      +'<div style="font-size:.9rem;color:#3a4650;margin-top:.35rem">Contact: '+hesc(name)+' &middot; '+hesc(ACCT.email)+'</div>'
+      +(payload.certHolder?'<div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid #e3e8ec"><div style="font-size:.85rem;color:var(--muted)">Certificate #1 is issued to</div><div style="font-weight:800;font-size:1.05rem">'+hesc(payload.certHolder)+'</div><div style="font-size:.85rem;color:#3a4650;margin-top:.2rem">For 90 days, that company orders through you.</div></div>':'')+'</div>';
+    h+='<div style="'+card+'"><div style="'+hd+'">Batches to test ('+samples.length+')</div><table class="ptable"><thead><tr><th>#</th><th>Compound and batch number</th><th>Amount</th><th>Tests</th></tr></thead><tbody>';
+    samples.forEach(function(x,i){var ts=['Base test (purity, content, identity)'];ADDORDER.forEach(function(k){if(x.addons[k])ts.push(LABEL[k]);});h+='<tr><td>'+(i+1)+'</td><td><b>'+hesc(x.name)+'</b><div style="font-size:.85rem;color:#3a4650;margin-top:2px">Batch no. '+hesc(x.lot)+'</div></td><td>'+x.amount+' mg</td><td style="font-size:.85rem">'+ts.map(hesc).join(', ')+'</td></tr>';});
+    h+='</tbody></table>'+($('#rush').checked?'<div style="font-size:.9rem;margin-top:.5rem"><b>Rush processing</b> selected.</div>':'')
+      +'<label style="display:flex;gap:.6rem;align-items:flex-start;background:#fcf7ef;border-left:4px solid #8A5010;border-radius:8px;padding:12px 14px;margin-top:.8rem;font-weight:700;color:#3a4650;cursor:pointer"><input type="checkbox" id="rvVials" style="width:20px;height:20px;flex:0 0 auto;margin-top:1px"> <span>I will send 2 sealed vials for every batch ('+(samples.length*2)+' vials in total).</span></label>'
+      +(window.BA_OWNER?'':'<label style="display:flex;gap:.6rem;align-items:flex-start;background:#f4fafb;border-left:4px solid #0091C7;border-radius:8px;padding:12px 14px;margin-top:.6rem;color:#3a4650;cursor:pointer"><input type="checkbox" id="rvPub" style="width:20px;height:20px;flex:0 0 auto;margin-top:1px"> <span><b>I agree to Brilliance&rsquo;s publication terms.</b><br><span style="font-size:.86rem;line-height:1.5;display:block;margin-top:.25rem">Every result Brilliance issues is published in anonymized form in the public Results Ledger, whether it meets the Brilliance Analytics Standard or is flagged. Your company name, batch numbers and certificate codes are never shown. Results can&rsquo;t be removed or hidden once issued. Your certificates show whether each batch met the Brilliance Analytics Standard, and they show your testing record with Brilliance. <a href="/terms/" target="_blank" rel="noopener" style="color:#0091C7">Read the full terms</a></span></span></label>')+'</div>';
+    h+='<div style="'+card+'"><div style="'+hd+'">Certificates</div><table class="ptable"><thead><tr><th>Certificate</th><th>Company name on it</th><th>Batch</th><th style="text-align:right">Price</th></tr></thead><tbody>';
+    names.forEach(function(nm){h+='<tr><td>Your own</td><td><b>'+hesc(co)+'</b></td><td>'+hesc(nm)+'</td><td style="text-align:right">Included</td></tr>';});
+    certRows.forEach(function(r,i){h+='<tr><td>Certificate '+(i+1)+'</td><td><b>'+hesc(r.company)+'</b></td><td>'+hesc(r.batch)+'</td><td style="text-align:right">'+m2(fee)+'</td></tr>';});
+    h+='</tbody></table><div style="font-size:.9rem;margin-top:.5rem">'+(certRows.length?('<b>'+certRows.length+'</b> certificate'+(certRows.length===1?'':'s')+' for other companies.'):(ACCT.certUnlocked?'No certificates for other companies on this order.':'Certificates for other companies are added in your account when your vials arrive.'))+'</div></div>';
+    h+='<div style="'+card+'"><div style="'+hd+'">Cost</div><div class="summary" style="box-shadow:none;border:0;padding:0;position:static">'+$('#lines').innerHTML
+      +(feeAmt?'<div class="line"><span>'+(pm==='card'?'Card processing fee (3%)':'Wire fee')+'</span><span>'+m2(feeAmt)+'</span></div>':'')
+      +'<div class="tot"><span>Total</span><span>'+m2(house?0:grand)+'</span></div></div>'
+      +(house?'<div style="background:#eef7f0;border:1px solid #cfe6d6;border-radius:8px;padding:10px 13px;margin-top:.7rem;font-size:.92rem">Brilliance house order. No charge. List value '+m2(grand)+'.</div>'
+        :noDep?'<div style="background:#eaf6f9;border:1px solid #bfe3ee;border-radius:8px;padding:10px 13px;margin-top:.7rem;font-size:.95rem"><div><b>This order is paid in full: '+m2(grand)+'</b></div><div style="color:var(--muted);font-size:.85rem;margin-top:.25rem">Your invoice comes after we receive your vials.</div></div>'
+        :'<div style="background:#eaf6f9;border:1px solid #bfe3ee;border-radius:8px;padding:10px 13px;margin-top:.7rem;font-size:.95rem"><div><b>Deposit to begin testing: '+m2(dep)+'</b>'+(addPart>0?' (85%, with add-on tests in full)':' (85%)')+'</div><div>Balance when your certificates are issued: '+m2(bal)+'</div><div style="color:var(--muted);font-size:.85rem;margin-top:.25rem">Or pay the full '+m2(grand)+' at once. Your invoice comes after we receive your vials.</div></div>')
+      +'</div>';
+    h+='<p id="rerr" style="color:#8A5010;font-weight:700;margin:.4rem 0 .8rem;display:none"></p>'
+      +'<div style="display:flex;gap:.7rem;flex-wrap:wrap"><button type="button" class="btn" id="rvBack" style="flex:1 1 200px;background:#fff;color:var(--ocean-deep,#0091C7);border:1px solid var(--ocean-deep,#0091C7)">&larr; Go back and change</button><button type="button" class="btn btn-primary" id="placeOrder" style="flex:2 1 260px">Place my order</button></div>';
+    $('#reviewBody').innerHTML=h; $('#builder').style.display='none'; $('#review').style.display='block'; window.scrollTo(0,0);
+    $('#rvBack').addEventListener('click',function(){$('#review').style.display='none';$('#builder').style.display='block';window.scrollTo(0,0);});
+    $('#placeOrder').addEventListener('click',function(){
+      var re=$('#rerr'), btn=this; re.style.display='none';
+      if(!$('#rvVials').checked){re.textContent='Please tick the box to confirm you will send 2 vials for every batch.';re.style.display='block';$('#rvVials').closest('label').scrollIntoView({behavior:'smooth',block:'center'});return;}
+      if($('#rvPub')&&!$('#rvPub').checked){re.textContent='Please tick the box to agree to the publication terms.';re.style.display='block';$('#rvPub').closest('label').scrollIntoView({behavior:'smooth',block:'center'});return;}
+      payload.pubAgree=!!($('#rvPub')&&$('#rvPub').checked);
+      btn.disabled=true; btn.textContent='Placing your order\u2026';
+    var order={created:new Date().toISOString(),qty:samples.length,total:c.total,name:name,email:ACCT.email,company:payload.company,samples:samples};
+      fetch(BT.worker+'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json();})
+        .then(function(d){if(!d||!d.ref){re.textContent=(d&&d.error)?d.error:'Your order did not go through. Nothing was saved. Please press Place my order again.';re.style.display='block';btn.disabled=false;btn.textContent='Place my order';return;}order.ref=d.ref;if(d&&typeof d.price==='number')order.total=d.price;order.ship=(d&&d.ship)||'';order.serverSamples=(d&&d.samples)||null;order.backoffice=(d&&d.backoffice)||'';$('#review').style.display='none';showConfirm(order);})
+        .catch(function(){re.textContent='Your order did not go through. Nothing was saved. Please press Place my order again.';re.style.display='block';btn.disabled=false;btn.textContent='Place my order';});
+    });
+  });
+
+  function showConfirm(o){
+    $('#builder').style.display='none'; $('#confirm').style.display='block';
+    $('#cref').textContent=o.ref; $('#sref').textContent=o.ref; $('#sref3').textContent=o.ref;
+    $('#cname').textContent = o.name ? ', '+o.name.split(' ')[0] : ''; var et=document.getElementById('emailedTo'); if(et)et.textContent=o.email;
+    var bo=document.getElementById('cboffice'); if(bo){ if(o.backoffice){ bo.href=o.backoffice; bo.style.display=''; } else { bo.style.display='none'; } }
+    if(o.ship){var st=document.getElementById('shipto');if(st)st.innerHTML=o.ship.split(', ').join('<br>');}
+    $('#slipkv').innerHTML='<b>Order</b><span>'+o.ref+'</span>'
+      +'<b>Date</b><span>'+new Date(o.created).toLocaleDateString('en-US')+'</span>'
+      +'<b>Submitted by</b><span>'+o.name+(o.company?' · '+o.company:'')+'</span>'
+      +'<b>Results to</b><span>'+o.email+'</span><b>Batches</b><span>'+o.qty+'</span>';
+    var ss=o.serverSamples||o.samples;
+    var t='<div style="border:1px solid #cfe0e6;background:#eef7fa;border-radius:8px;padding:10px 14px;margin:.6rem 0;font-size:.9rem;color:#15323a"><b>Send 2 sealed vials for every batch</b> — one for testing, one kept sealed for a possible spot test or certificate extension. At least 10&nbsp;mg in each vial. Tick the box on each row once both vials are in the box.</div>';
+    t+='<table class="ptable" style="margin-top:.4rem"><thead><tr><th>#</th><th>Compound</th><th>Vials to send</th><th>Packed</th><th>Batch (auto)</th><th>Tests</th></tr></thead><tbody>';
+    ss.forEach(function(s,i){
+      var tests=[]; if(s.purity!==false)tests.push('Purity'); if(s.addons){ADDORDER.forEach(function(k){if(s.addons[k])tests.push(LABEL[k]);});}
+      t+='<tr><td>'+(i+1)+'</td><td>'+(s.name||'—')+'</td><td><b>2 &times; '+(s.amount?s.amount+' mg':'—')+'</b></td><td style="font-size:1.3rem;line-height:1">&#9744;</td><td><b>'+(s.lot||'—')+'</b></td><td style="font-size:.85rem">'+(tests.join(', ')||'—')+'</td></tr>';});
+    t+='</tbody></table>'; $('#sliptbl').innerHTML=t; window.scrollTo(0,0);
+  }
+  // arriving from the back office already logged in — skip the account step
+  function startLoggedIn(token){
+    fetch(BT.worker+'/api/session-tier?token='+encodeURIComponent(token))
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      if(!j.ok||!j.email) throw 0;
+      ACCT={email:j.email,session:token,lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:j.cobrandLinks||[],certUnlocked:!!j.certUnlocked,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||"",firstEligible:!!j.firstEligible};
+      var b=$('#tierBanner');
+      if(b){ if(ACCT.promo){ b.innerHTML='<b>Wholesale rate active.</b> '+money(ACCT.promo.rate)+'/test. Keep testing 10+ vials a month to hold it.'; }
+        else { var priceNext=(typeof j.priceNext==='number')?j.priceNext:reportPriceAt(ACCT.lifetimeVials+1);
+          b.innerHTML='<b>Welcome back, '+(j.name||j.company||j.email)+'.</b> You\u2019ve tested <b>'+ACCT.lifetimeVials+'</b> batch'+(ACCT.lifetimeVials===1?'':'es')+'. Your test price is <b>'+money(priceNext)+'</b>.'; } }
+      if($('#email')) $('#email').value=j.email;
+      prefill(j);
+      if($('#gate')) $('#gate').style.display='none';
+      if($('#builder')) $('#builder').style.display='block';
+      renderSamples(); calc(); window.scrollTo(0,0);
+    })
+    .catch(function(){ /* token invalid/expired — leave the normal account step in place */ });
+  }
+  (function(){ try{ var tk=new URLSearchParams(location.search).get('token'); if(tk) startLoggedIn(tk); }catch(e){} })();
+  (function(){ try{ var rf=new URLSearchParams(location.search).get('ref'); if(rf) localStorage.setItem('ba_ref',rf.toUpperCase()); }catch(e){} })();
+  (function(){ var a=document.getElementById('ppLink'); if(!a) return; a.addEventListener('click',function(ev){ var tk=(typeof ACCT!=='undefined'&&ACCT&&ACCT.session)||''; ev.preventDefault(); window.open(BT.worker+'/account/partner'+(tk?'?token='+encodeURIComponent(tk):''),'_blank','noopener'); }); })();
+})();
+</script>
+</body>
+</html>

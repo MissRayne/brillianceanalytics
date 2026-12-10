@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner Program — Test once. Sell the certificates of the same batch. | Brilliance Analytics</title>
+<meta name="description" content="Brilliance Analytics tests your batch one time. Then every company that buys from that batch can hold its own Brilliance certificate, issued in its own name, and you sell each one at your price.">
+<meta name="theme-color" content="#2b9fb3">
+<link rel="canonical" href="https://brillianceanalytics.com/program/">
+<link rel="icon" href="/img/logo.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700;800&family=Italianno&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/analytics.css">
+<style>
+  :root{--aqua:#0091C7;--aqua-deep:#0b6c85;--ink:#1a2e35;--muted:#5b6b70;--line:#dde8ec;--ghost:#dcecf2}
+  .serif{font-family:"Cormorant Garamond",serif}
+  .pwrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+  /* hero */
+  .phero{padding:26px 0 8px;max-width:640px}
+  .phero .k{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:800;margin-bottom:14px}
+  .phero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.05;color:var(--ink);margin:0 0 .5rem;letter-spacing:-.01em}
+  .phero h1 em{font-style:italic;color:var(--aqua-deep)}
+  .phero p{font-size:1.14rem;line-height:1.65;color:#3a4650;margin:0;max-width:560px}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* section heading — editorial, left aligned with a short gold tick */
+  .sh{margin:60px 0 6px}
+  .sh .lbl{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:800}
+  .sh h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.7rem,5vw,2.5rem);color:var(--ink);margin:.25rem 0 0;line-height:1.1}
+
+  /* how it works — vertical sequence, big ghost numerals, no boxes */
+  .flow{margin:26px 0 0}
+  .fstep{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;padding:26px 0;border-top:1px solid var(--line)}
+  .fstep:first-child{border-top:0}
+  .fstep .no{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:4.2rem;line-height:.8;color:#0B7FA6;font-variant-numeric:lining-nums}
+  .fstep .tx{font-size:1.06rem;line-height:1.62;color:#3a4650;padding-top:8px}
+  .fstep .tx b{color:var(--ink);font-weight:700}
+  @media(max-width:560px){
+    .fstep{grid-template-columns:1fr;gap:2px}
+    .fstep .no{font-size:2.4rem}
+    .fstep .tx{padding-top:2px}
+  }
+
+  /* private-money band — full-bleed tint, not a card */
+  .band{background:linear-gradient(180deg,#f3fafc,#eaf6f9);margin:60px 0;padding:46px 22px}
+  .band .in{max-width:620px;margin:0 auto;text-align:center}
+  .band .lbl{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:800}
+  .band h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.7rem,5vw,2.4rem);color:var(--ink);margin:.3rem 0 .8rem;line-height:1.12}
+  .band p{font-size:1.06rem;line-height:1.65;color:#36474d;margin:0 auto .9rem;max-width:560px}
+  .band .hl{color:var(--aqua-deep);font-weight:700}
+
+  /* editorial statement row */
+  .say{margin:52px 0;padding:0}
+  .say .big{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,4.4vw,2.1rem);line-height:1.28;color:var(--ink);max-width:620px}
+  .say .sub{margin-top:10px;color:var(--muted);font-size:1.02rem;line-height:1.6;max-width:600px}
+
+  /* lists — hairline separated, no bullets-in-boxes */
+  .list{margin:22px 0 0;padding:0;list-style:none;counter-reset:none}
+  .list li{position:relative;padding:16px 0 16px 26px;border-top:1px solid var(--line);color:#3a4650;line-height:1.6;font-size:1.02rem}
+  .list li:first-child{border-top:0}
+  .list li:before{content:"";position:absolute;left:0;top:23px;width:7px;height:7px;border-radius:50%;background:var(--aqua)}
+  .list.promise li:before{width:9px;height:9px;top:22px;background:none;border:2px solid #c79a3a;border-radius:50%}
+
+  /* cta */
+  .cta{margin:70px 0 24px;text-align:center}
+  .cta a.primary{display:inline-block;background:var(--aqua);color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none;padding:16px 40px;border-radius:999px;box-shadow:0 10px 26px rgba(0,145,199,.26)}
+  .cta .sub{color:var(--muted);margin-top:14px;font-size:.98rem}
+  .cta .sub a{color:var(--aqua);font-weight:700}
+  .ptx{max-width:680px;color:#3a4650;line-height:1.75;font-size:1.05rem;margin:18px 0 0}
+  .ptx b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <div class="pwrap">
+    <section class="phero">
+      <h1>Test once. Sell the certificates of the same batch.</h1>
+      <p>Brilliance Analytics tests your batch one time. Then every company that buys from that batch can hold its own Brilliance certificate, issued in its own name, and you sell each one at your price.</p>
+    </section>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>How it works</h2></div>
+    <p class="ptx">Order testing for the batches you want certificates for, and send 2 sealed vials per batch. Already know your buyers? Add their certificates on the same order. When your results go live, add a certificate for every other company that bought from that batch. Each certificate shows the buyer&rsquo;s company name, never yours, and stays live for 90 days from the test date. You extend it once.</p>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>Who buys a certificate from you</h2></div>
+    <p class="ptx">Your large-order clients. US warehouses and distributors. Online stores, resellers and overseas agents. Any company that sells your product needs proof of what is in the vial, and a certificate in its own name gives it that without sending anyone back to you.</p>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>Three ways to work with Brilliance Analytics</h2></div>
+    <p class="ptx"><b>Manufacturer (Factory).</b> Test your own product and sell a certificate to every company that buys the batch.</p><p class="ptx"><b>Supplier (Wholesaler).</b> Order testing for the companies you supply. Brilliance Analytics protects that client as yours, and only you sell certificates on the batches you order.</p><p class="ptx"><b>Direct Partner.</b> Share your referral link. Every company that opens an account through it is linked to you for good, and you earn testing credit on the certificates in its first order.</p>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>Your prices stay private</h2></div>
+    <p class="ptx">Brilliance Analytics shows prices, earnings and the full business plan only inside your account. The plan is free to every partner who tests. Your buyers never see your cost.</p>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>What keeps every certificate worth paying for</h2></div>
+    <p class="ptx">A certificate goes only to a company that bought from that exact batch. Brilliance Analytics buys product on the market at random and tests it again through a different lab. If a spot-check fails, Brilliance Analytics voids every certificate on that batch, and anyone who scans one sees it. A chargeback voids the certificates it paid for. Payments are non-refundable.</p>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>What Brilliance Analytics promises you</h2></div>
+    <p class="ptx">Certificates on your batch are sold only through you. Your company name never appears on a buyer&rsquo;s certificate. While you keep testing and meet the Brilliance Analytics Standard, you carry the Brilliance Verified badge on your website, listings and emails. Partners who prepay a certificate block become Top Verified Partners.</p>
+  </div>
+  <div class="pwrap">
+    <div class="sh"><h2>Open your account</h2></div>
+    <div class="cta"><a class="primary" href="https://brillianceanalytics-mail.brillianceonline.workers.dev/register">Open your account</a></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

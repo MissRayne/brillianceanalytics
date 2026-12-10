@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify a COA — Brilliance Analytics</title>
+<style>
+:root{--cream:#f5f8fb;--ink:#1a2230;--sky:#e8f4f8;--aqua:#2b9fb3;--gold:#2b9fb3}
+body{margin:0;background:linear-gradient(rgba(245,248,251,.10),rgba(245,248,251,.10)), url('https://brillianceanalytics.com/img/backoffice-wm.jpg') center/cover fixed no-repeat;color:var(--ink);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial}
+.wrap{max-width:720px;margin:32px auto;padding:0 18px}
+.card{background:#fff;border:1px solid #e7e2d6;border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+h1{font-size:20px}h2{font-size:15px;color:var(--aqua);margin:0 0 8px}
+label{display:block;font-size:13px;color:#4b5563;margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d8d2c4;border-radius:8px;font:inherit;background:#fff}
+.btn{display:inline-block;background:var(--aqua);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--gold);display:inline-block;vertical-align:middle;margin-right:8px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid #f0ece0;text-align:left;font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--sky);color:var(--aqua)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small{color:#6b7280}
+html,body{overflow-x:hidden;max-width:100%}
+*{min-width:0}
+img,svg{max-width:100%;height:auto}
+.card{overflow-wrap:anywhere}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}.wrap{padding:0 14px}}
+.bpanel{background:#fbfaf6;border:1px solid #ece6d8;border-radius:14px;padding:14px 16px 6px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+</style>
+<div class="wrap">
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <a href="/" onclick="if(history.length>1){history.back();}else{location.href='https://brillianceanalytics.com';}return false;" style="display:inline-block;background:#fff;border:1px solid #d8d2c4;border-radius:8px;padding:7px 14px;text-decoration:none;color:var(--ink);font-size:14px">&larr; Back</a>
+  <a href="https://brillianceanalytics.com" style="display:inline-block;background:#fff;border:1px solid #d8d2c4;border-radius:8px;padding:7px 14px;text-decoration:none;color:var(--ink);font-size:14px">&#8962; Home</a>
+</div>
+<div class="bpanel"><h1><span class="dot"></span>Brilliance Analytics</h1><div class="card" style="text-align:center">
+          <h2>Verify a certificate</h2>
+          <p style="color:#6b7280">Paste the certificate link, or type the reference (on the COA, under the QR code).</p>
+          <div style="max-width:380px;margin:14px auto 0;text-align:left">
+            <input id="vref" placeholder="Paste your certificate link or reference" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #d7e2e6;border-radius:9px;font-size:16px;margin:6px 0">
+            <button type="button" class="btn" style="width:100%" onclick="doVerify()">Verify</button>
+            <div id="vmsg" style="color:#b4442e;font-size:13px;margin-top:8px;min-height:18px"></div>
+          </div></div>
+          <script>
+          function doVerify(){
+            var r=(document.getElementById('vref').value||'').trim();
+            var msg=document.getElementById('vmsg'); msg.textContent='';
+            if(!r){msg.textContent='Paste your certificate link or reference first.';return;}
+            var m=r.match(/\/(?:verify|coa|c)\/([^\/?#\s]+)/i);
+            var isC=!!(m&&/\/c\//i.test(r));
+            var t=(m?m[1]:r).replace(/\.pdf$/i,'').replace(/[^A-Za-z0-9\-]/g,'').trim();
+            if(!t){msg.textContent="That doesn't look like a certificate link or reference.";return;}
+            location.href=(isC?'/c/':'/verify/')+encodeURIComponent(isC?t:t.toUpperCase());
+          }
+          var vi=document.getElementById('vref');
+          if(vi)vi.addEventListener('keydown',function(e){if((e.key||'')==='Enter'){e.preventDefault();doVerify();}});
+          </script>
+<p style="margin-top:26px;font-size:13px;color:#6b7280;border-top:1px solid #e7e2d6;padding-top:14px">
+Questions about a result or order? <a href="/contact" style="color:var(--aqua);font-weight:600">Talk to a person →</a></p></div></div>
+<div class="card" style="margin-top:18px">
+  <h2>Want a certificate in your own company&rsquo;s name?</h2>
+  <p style="color:#44545a;line-height:1.6;margin:0 0 12px">Ask your supplier. When a batch is tested through Brilliance, every company that buys from it can get its own live certificate, in its own name, without paying for a test. It usually costs far less than testing the batch yourself, and there are no samples to send and no waiting.</p>
+  <button type="button" class="btn" id="bpAsk2">Ask my supplier</button>
+  <p style="margin:12px 0 0;font-size:13px;color:#5b6b70">Supplier not testing with Brilliance yet? Send them this page. <a href="/testing-request/" id="bpShare2" style="color:var(--aqua);font-weight:700;text-decoration:none">Share with my supplier</a></p>
+</div>
+<script>(function(){
+  var ask="Hi, I'd like a Brilliance certificate in my company's name for batch [batch number]. Can you add one for me? https://BrillianceAnalytics.com";
+  var vs="https://brillianceanalytics.com/testing-request";
+  function share(title,text,urlv){ if(navigator.share){navigator.share({title:title,text:text,url:urlv||undefined}).catch(function(){});} else { var t=text?(text+(urlv?(' '+urlv):'')):urlv; if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('Copied — paste it to your supplier.');},function(){prompt('Copy this:',t);});} else {prompt('Copy this:',t);} } }
+  var a=document.getElementById('bpAsk2'); if(a)a.onclick=function(){ share('Brilliance certificate', ask, ''); };
+  var s=document.getElementById('bpShare2'); if(s)s.onclick=function(e){ e.preventDefault(); share('Brilliance Analytics','Get your batches tested and verified with Brilliance.', vs); };
+})();</script>
+<script src="/assets/i18n.js" defer></script>
