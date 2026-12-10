@@ -1063,7 +1063,7 @@ async function sendSMS(env, to, body) {
   } catch (e) { return { ok: false, error: String(e) }; }
 }
 // ---- BUILD CHECK (Nov 19 2026): which build is running, does the site match, are the standardized rules intact ----
-const BUILD_NO = 221;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
+const BUILD_NO = 222;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
 const BUILD_DATE = "December 10, 2026";
 async function buildCheck(env){
   const st = []; const add = (name, ok) => st.push({ name, ok: !!ok });
@@ -1187,12 +1187,12 @@ async function holdMail(env, o, which){
   const c = mk(lang), e = mk("en");
   return { subject: c.subject, html: c.html, subjectEn: e.subject, htmlEn: e.html, lang };
 }
-function mailExtras(env, html, lang, house){
+function mailExtras(env, html, lang, house, bare){
   if (typeof html !== "string" || html.indexOf('data-mx="1"') > -1) return html;
   const X = MX(lang); const site = (env.PUBLIC_URL || env.SITE_URL || "https://brillianceanalytics.com").replace(/\/$/,"");
   const hasAcct = /href="[^"]*\/account(?:[?#][^"]*)?"/i.test(html);
-  const btn = hasAcct ? "" : '<p style="text-align:center;margin:18px 0 6px"><a href="' + site + '/account" style="display:inline-block;background:#0091C7;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">' + X("acct_btn") + '</a></p>';
-  const pp = house ? "" : '<div style="background:#eef8fb;border:1px solid #cfe6ec;border-radius:10px;padding:13px 15px;margin:16px 0 6px;font-size:14px;color:#1a2230;line-height:1.5">' + X("pp") + ' <a href="' + site + '/account/partner" style="color:#0b6c85;font-weight:700;text-decoration:none">' + X("pp_link") + '</a></div>';
+  const btn = (hasAcct || bare) ? "" : '<p style="text-align:center;margin:18px 0 6px"><a href="' + site + '/account" style="display:inline-block;background:#0091C7;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">' + X("acct_btn") + '</a></p>';
+  const pp = (house || bare) ? "" : '<div style="background:#eef8fb;border:1px solid #cfe6ec;border-radius:10px;padding:13px 15px;margin:16px 0 6px;font-size:14px;color:#1a2230;line-height:1.5">' + X("pp") + ' <a href="' + site + '/account/partner" style="color:#0b6c85;font-weight:700;text-decoration:none">' + X("pp_link") + '</a></div>';
   const nr = '<p style="font-size:12px;color:#6b7280;margin:0 0 8px">' + X("noreply") + '</p>';
   const block = '<div data-mx="1">' + btn + pp + '</div>';
   const HR = '<hr style="border:none;border-top:1px solid #eee;margin:18px 0">';
@@ -1297,7 +1297,7 @@ function mailTrSubject(subj, lang){
   return (m[1]||"") + (m[2]||"") + mailLocalDates(tr != null ? tr : m[3], lang);
 }
 
-async function sendMail(env, { to, subject, html, attachments, force, from, lang, asClient, kind }) {
+async function sendMail(env, { to, subject, html, attachments, force, from, lang, asClient, kind, replyTo }) {
   if (!to) return { skipped: true };   // phone-only accounts have no email — skip cleanly
   // Email approval hold removed — client emails are governed by quiet mode (Client emails ON/OFF) only.
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) return { skipped: true };
@@ -1312,12 +1312,13 @@ async function sendMail(env, { to, subject, html, attachments, force, from, lang
   /* Dec 9 2026 (W-133 to W-135) */
   try { if (globalThis.__BA_MAILCAP) globalThis.__BA_MAILCAP({ to, subject, html, lang, asClient, kind }); } catch (e) {}
   { const _cx = await mailCtx(env, asClient || to, lang, kind);
-    if (_cx.client) { html = mailExtras(env, html, _cx.lang, _cx.house); if (_cx.lang !== "en") { html = mailTr(html, _cx.lang); subject = mailTrSubject(subject, _cx.lang); } if (!asClient) from = NOREPLY_FROM; } }
+    if (_cx.client) { html = mailExtras(env, html, _cx.lang, _cx.house, kind === "contact-ack"); if (_cx.lang !== "en") { html = mailTr(html, _cx.lang); subject = mailTrSubject(subject, _cx.lang); } if (!asClient) from = NOREPLY_FROM; } }
   html = mailFit(html);
   if (await clientOnSite(env)) html = publicClientLinks(env, html);
   html = publicCertLinks(env, html);   // Dec 8 (Krisstael): certificate links in an email are always BrillianceAnalytics.com, never the worker address
   const body = { from: from || env.MAIL_FROM, to: Array.isArray(to) ? to : [to], subject, html };
   if (attachments) body.attachments = attachments;
+  if (replyTo) body.reply_to = replyTo;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
@@ -6367,7 +6368,7 @@ const ADMIN_MENU = [
   ["Clients and orders", [["Client files","/admin/clients"],["Live order board","/admin/order-status"],["Order board (database)","/admin/orders"],["Lab sheet: download","/admin/labsheet.pdf"],["Lab sheet: email to me","/admin/labsheet/run"],["Download orders (CSV)","/admin/orders.csv"]]],
   ["Certificates", [["Issue a COA","/admin/issue-coa"],["Batches and certificates","/admin/lots"],["Lab comparison (internal)","/admin/compare-internal"]]],
   ["COA issues", [["Issues","/admin/issues"],["Spot-checks","/admin/spotchecks"]]],
-  ["Emails", [["Client emails on or off","/admin/notify"],["Email outbox","/admin/outbox"]]],
+  ["Emails", [["Website messages","/admin/messages"],["Client emails on or off","/admin/notify"],["Email outbox","/admin/outbox"]]],
   ["Money", [["P&L and financials","/admin/pnl"],["Metrics","/admin/metrics"],["Pricing and rules","/admin/pricing"],["Discounts and credit","/admin/discounts"]]],
   ["Records and setup", [["Documents and agreements","/admin/documents"],["Database status","/admin/db"],["Data access for the website chat","/admin/ops-key"]]],
   ["Account", [["Log out","/logout"]]]
@@ -6379,6 +6380,31 @@ function adminMenuHtml() {
     + '<script>document.addEventListener("DOMContentLoaded",function(){var m=document.getElementById("adMenu");if(!m)return;var k=new URLSearchParams(location.search).get("key");'
     + 'm.addEventListener("change",function(){var u=m.value;if(!u)return;if(k&&u!=="/logout")u+=(u.indexOf("?")>-1?"&":"?")+"key="+encodeURIComponent(k);location.href=u;});'
     + 'document.querySelectorAll("a").forEach(function(a){if(/^[^a-z]*(back to )?(owner )?console[^a-z]*$/i.test((a.textContent||"").trim()))a.style.display="none";});});</scr'+'ipt>';
+}
+
+/* ---- CONTACT FORM (Dec 10 2026, Krisstael) ---- */
+const CONTACT_REASONS = ["Testing services","Certificates","Supplier or wholesale partnership","Referral opportunity","Existing order","Rush order","Technical question","General inquiry"];
+const CONTACT_LIMIT_HOUR = 5;      // messages per connection per hour
+const CONTACT_X = {
+  en: { s: "we received your message", t: "Your message is with us", hi: "Hello {name},", b: "Thank you for contacting Brilliance Analytics about {reason}. Our team reads every message and replies by email within the response times posted on our Contact page.", c: "Your message:",
+        r: {"Testing services":"testing services","Certificates":"certificates","Supplier or wholesale partnership":"a supplier or wholesale partnership","Referral opportunity":"a referral opportunity","Existing order":"an existing order","Rush order":"a rush order","Technical question":"a technical question","General inquiry":"a general inquiry"} },
+  zh: { s: "我们已收到您的留言", t: "您的留言已送达", hi: "{name}，您好：", b: "感谢您就{reason}联系 Brilliance Analytics。我们的团队会阅读每一条留言，并在联系页面公布的回复时间内通过电子邮件回复您。", c: "您的留言：",
+        r: {"Testing services":"检测服务","Certificates":"证书","Supplier or wholesale partnership":"供应商或批发合作","Referral opportunity":"推荐合作机会","Existing order":"现有订单","Rush order":"加急订单","Technical question":"技术问题","General inquiry":"一般咨询"} },
+  es: { s: "recibimos su mensaje", t: "Su mensaje está con nosotros", hi: "Hola {name}:", b: "Gracias por contactar a Brilliance Analytics sobre {reason}. Nuestro equipo lee cada mensaje y responde por correo electrónico dentro de los tiempos de respuesta publicados en nuestra página de Contacto.", c: "Su mensaje:",
+        r: {"Testing services":"servicios de análisis","Certificates":"certificados","Supplier or wholesale partnership":"una alianza de proveedor o mayorista","Referral opportunity":"una oportunidad de referidos","Existing order":"un pedido existente","Rush order":"un pedido urgente","Technical question":"una pregunta técnica","General inquiry":"una consulta general"} },
+  pt: { s: "recebemos sua mensagem", t: "Sua mensagem está conosco", hi: "Olá, {name},", b: "Obrigado por entrar em contato com a Brilliance Analytics sobre {reason}. Nossa equipe lê todas as mensagens e responde por e-mail dentro dos prazos de resposta publicados na nossa página de Contato.", c: "Sua mensagem:",
+        r: {"Testing services":"serviços de análise","Certificates":"certificados","Supplier or wholesale partnership":"uma parceria de fornecedor ou atacado","Referral opportunity":"uma oportunidade de indicação","Existing order":"um pedido existente","Rush order":"um pedido urgente","Technical question":"uma dúvida técnica","General inquiry":"uma consulta geral"} },
+  fr: { s: "nous avons bien reçu votre message", t: "Votre message nous est parvenu", hi: "Bonjour {name},", b: "Merci d'avoir contacté Brilliance Analytics au sujet de {reason}. Notre équipe lit chaque message et répond par e-mail dans les délais de réponse indiqués sur notre page Contact.", c: "Votre message :",
+        r: {"Testing services":"services d'analyse","Certificates":"certificats","Supplier or wholesale partnership":"un partenariat fournisseur ou grossiste","Referral opportunity":"une opportunité de recommandation","Existing order":"une commande existante","Rush order":"une commande urgente","Technical question":"une question technique","General inquiry":"une demande générale"} }
+};
+async function turnstileOk(env, token, ip){
+  if (!env.TURNSTILE_SECRET) return false;
+  if (!token || String(token).length > 2048) return false;
+  try {
+    const fd = new FormData(); fd.append("secret", env.TURNSTILE_SECRET); fd.append("response", String(token)); if (ip) fd.append("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: fd });
+    const j = await r.json(); return !!(j && j.success);
+  } catch (e) { return false; }
 }
 const shell = (title, inner, _own = /(?:href|action)=["'](?:https?:\/\/[^"'\/]+)?\/admin[\/?"']/.test(String(inner||"").replace(/<script[\s\S]*?<\/script>/gi,""))) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -9780,6 +9806,18 @@ const __BA_HANDLER = {
       }
 
       // ---- owner: quiet mode — turn client stage-emails ON/OFF when you advance an order ----
+      if (p === "/admin/messages") {
+        if (!(await adminOK(req, env, url))) return H(adminLogin());
+        const K = encodeURIComponent(url.searchParams.get("key") || "");
+        const list = await env.REFCODES.list({ prefix: "msg:" });
+        const recs = []; for (const k of list.keys.slice(-200)) { const m = await getJSON(env, k.name); if (m) recs.push(m); }
+        recs.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+        const card = (m) => '<div class="card" style="margin:0 0 12px"><div style="font-size:13px;color:#6b7280">' + esc(fmtDate(m.at)) + ' \u00b7 ' + esc(m.reason || "") + (m.sent ? "" : ' \u00b7 <b style="color:#8A5010">email to you did not send</b>') + '</div>'
+          + '<div style="font-weight:700;margin:4px 0">' + esc(m.name || "") + (m.company ? ", " + esc(m.company) : "") + '</div>'
+          + '<div style="font-size:14px"><a href="mailto:' + esc(m.email || "") + '">' + esc(m.email || "") + '</a>' + (m.phone ? ' \u00b7 ' + esc(m.phone) : "") + (m.ref ? ' \u00b7 order ' + esc(m.ref) : "") + '</div>'
+          + '<p style="white-space:pre-wrap;margin:8px 0 0">' + esc(m.message || "") + '</p></div>';
+        return H(shell("Website messages \u2014 " + BRAND, '<h2>Website messages</h2><p style="color:#6b7280;font-size:14px">Every message sent from the Contact page, newest first. Each one also went to your inbox.</p>' + (recs.length ? recs.map(card).join("") : '<div class="card">No messages yet.</div>'), true));
+      }
       if (p === "/admin/notify") {
         if (url.searchParams.get("key") !== env.ADMIN_KEY) return H(adminLogin());
         const K = encodeURIComponent(env.ADMIN_KEY);
@@ -13227,11 +13265,35 @@ small{color:#6b7280}
       }
 
       if (p === "/api/contact" && req.method === "POST") {
-        const b = await readBody(req);
-        if (!b || !b.email || !b.message) return J({ error: "email and message required" }, 400);
-        await sendMail(env, { to: OWNER_INBOX, subject: `${BRAND} — contact from ${b.email}`,
-          html: emailShell(env, "/img/backoffice-wm.jpg", "New message from your website \u2709\ufe0f", `<p><b>${esc(b.name||"")}</b> &lt;${esc(b.email)}&gt;${b.phone?" \u00b7 "+esc(b.phone):""}</p><p style="background:#f4fafb;border-radius:8px;padding:12px 14px">${esc(b.message)}</p>`) });
-        return J({ ok: true });
+        // Dec 10 2026: spam check (Turnstile, verified here), hidden trap field, 5 per hour per connection, length limits,
+        // success only after the email to the inbox is accepted, acknowledgement to the sender in their language.
+        const b = await readBody(req) || {};
+        const ip = req.headers.get("cf-connecting-ip") || "";
+        const t = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
+        const name = t(b.name, 100), company = t(b.company, 150), email = t(b.email, 200).toLowerCase(), phone = t(b.phone, 40), ref = t(b.ref, 40), message = t(b.message, 5000), reason = t(b.reason, 60);
+        const lang = MAIL_X[String(b.lang||"")] ? String(b.lang) : "en";
+        if (String(b.website || "").trim()) return J({ ok: false, code: "spam" }, 400);
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || CONTACT_REASONS.indexOf(reason) < 0) return J({ ok: false, code: "invalid" }, 400);
+        const rk = "rl:contact:" + ip + ":" + Math.floor(Date.now() / 3600000);
+        const used = Number(await env.REFCODES.get(rk)) || 0;
+        if (used >= CONTACT_LIMIT_HOUR) return J({ ok: false, code: "limit" }, 429);
+        if (!(await turnstileOk(env, b.token, ip))) return J({ ok: false, code: "spam" }, 403);
+        await env.REFCODES.put(rk, String(used + 1), { expirationTtl: 7200 });
+        const id = new Date().toISOString().replace(/[-:.TZ]/g, "") + Math.random().toString(36).slice(2, 6);
+        const rec = { id, at: now(), name, company, email, phone, reason, ref, message, lang, country: (req.cf && req.cf.country) || "", sent: false, ack: false };
+        const row = (k, v) => v ? '<tr><td style="padding:4px 10px 4px 0;color:#6b7280;vertical-align:top">' + k + '</td><td style="padding:4px 0"><b>' + esc(v) + '</b></td></tr>' : "";
+        const ownerHtml = emailShell(env, "/img/backoffice-wm.jpg", "New message from your website \u2709\ufe0f",
+          '<table style="border-collapse:collapse;font-size:14px">' + row("Reason", reason) + row("Name", name) + row("Company", company) + row("Email", email) + row("Phone", phone) + row("Order", ref) + row("Language", lang) + '</table>'
+          + '<p style="background:#f4fafb;border-radius:8px;padding:12px 14px;white-space:pre-wrap">' + esc(message) + '</p><p style="font-size:13px;color:#6b7280">Reply to this email to answer ' + esc(name) + ' directly.</p>');
+        const sent = await sendMail(env, { to: OWNER_INBOX, subject: BRAND + " \u2014 " + reason + " from " + name + (company ? " (" + company + ")" : ""), html: ownerHtml, kind: "owner", replyTo: email });
+        rec.sent = !!(sent && sent.ok);
+        if (!rec.sent) { rec.error = (sent && (sent.status || (sent.skipped && "skipped"))) || "failed"; await putJSON(env, "msg:" + id, rec, { expirationTtl: YEAR }); return J({ ok: false, code: "fail" }, 502); }
+        const X = CONTACT_X[lang] || CONTACT_X.en; const f = (str) => str.replace("{name}", esc(name)).replace("{reason}", esc((X.r && X.r[reason]) || reason));
+        const ackHtml = emailShell(env, "/img/lab-hero.jpg", X.t, "<p>" + f(X.hi) + "</p><p>" + f(X.b) + "</p><p style=\"color:#6b7280;margin-bottom:4px\">" + X.c + "</p><p style=\"background:#f4fafb;border-radius:8px;padding:12px 14px;white-space:pre-wrap\">" + esc(message) + "</p>", lang);
+        const ack = await sendMail(env, { to: email, subject: BRAND + " \u2014 " + X.s, html: ackHtml, lang, kind: "contact-ack" });
+        rec.ack = !!(ack && ack.ok);
+        await putJSON(env, "msg:" + id, rec, { expirationTtl: YEAR });
+        return J({ ok: true, ack: rec.ack });
       }
 
       // ---- verify ----

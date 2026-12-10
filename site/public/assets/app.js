@@ -5,7 +5,7 @@ window.BT = {
   brand: "Brilliance Analytics",
   site: "https://brillianceanalytics.com",
   worker: "https://brillianceanalytics-mail.brillianceonline.workers.dev",
-  email: "brillianceanalytics@pm.me",
+  whatsapp: "",                         // WhatsApp Business number for the Contact page; leave "" to hide it
   phone: "",                            // no public phone yet — leave "" to hide it
   phoneHref: "",
 
@@ -53,7 +53,7 @@ window.BT = {
   +   '</div>'
   + '</div>'
   + '<div class="nav-drawer" id="navDrawer" hidden>'
-  +   '<a href="'+BT.worker+'/account"><b>My account</b> (client login)</a>'
+  +   '<a href="/account"><b>My account</b> (client login)</a>'
   +   '<a href="/order/">Order a test</a>'
   +   '<a href="/verify/">Verify a COA</a>'
   +   '<a href="/coa/EXAMPLE" target="_blank" rel="noopener">See an example certificate</a>'
@@ -82,7 +82,7 @@ window.BT = {
   +   '<a href="/about/">About &amp; methods</a>'
   +   '<a href="/faq/">FAQ</a></div>'
   + '<div><h4>Your account</h4>'
-  +   '<a href="'+BT.worker+'/account">Sign in to your account</a>'
+  +   '<a href="/account">Sign in to your account</a>'
   +   '<a href="'+BT.worker+'/register">Create an account</a>'
   +   '<a href="'+BT.worker+'/admin">Back office (owner)</a></div>'
   + '<div><h4>Support</h4>'

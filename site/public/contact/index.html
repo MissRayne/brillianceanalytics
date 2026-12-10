@@ -36,15 +36,23 @@
       <div>
         <div class="summary" style="position:static">
           <h3 style="font-family:var(--serif);margin-bottom:.6rem">Send a message</h3>
-          <div class="field"><label>Name</label><input id="c-name" autocomplete="name"></div>
-          <div class="field"><label>Email</label><input id="c-email" type="email" autocomplete="email"></div>
-          <div class="field"><label>Topic</label>
-            <select id="c-topic"><option>Quote request</option><option>General inquiry</option><option>Technical question</option><option>Rush order</option><option>Existing order</option></select></div>
-          <div class="field"><label>Order reference (if any)</label><input id="c-ref" placeholder="BA-…"></div>
-          <div class="field"><label>Message</label><textarea id="c-msg" rows="4"></textarea></div>
-          <p id="c-err" style="color:var(--coral);font-weight:700;display:none"></p>
-          <button class="btn btn-primary" id="c-send" style="width:100%">Send</button>
-          <div id="c-ok" style="display:none;margin-top:.8rem" class="callout">Thanks — your message is in. You&rsquo;ll get an email acknowledgement now and a reply within the posted window.</div>
+          <form id="c-form" novalidate>
+          <div class="field"><label for="c-name">Name</label><input id="c-name" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="c-company">Company name</label><input id="c-company" autocomplete="organization" maxlength="150"></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" maxlength="200" required></div>
+          <div class="field"><label for="c-phone">Phone (optional)</label><input id="c-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="field"><label for="c-topic">Reason for inquiry</label>
+            <select id="c-topic" required><option value="" selected disabled>Choose one</option><option value="Testing services">Testing services</option><option value="Certificates">Certificates</option><option value="Supplier or wholesale partnership">Supplier or wholesale partnership</option><option value="Referral opportunity">Referral opportunity</option><option value="Existing order">Existing order</option><option value="Rush order">Rush order</option><option value="Technical question">Technical question</option><option value="General inquiry">General inquiry</option></select></div>
+          <div class="field"><label for="c-ref">Order reference (if any)</label><input id="c-ref" placeholder="BA-…" maxlength="40"></div>
+          <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" maxlength="5000" required></textarea></div>
+          <div style="position:absolute;left:-9999px;top:auto;width:240px;overflow:hidden" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGp4qoygxCq6pxOg" data-size="flexible" style="margin:.4rem 0 .8rem"></div>
+          <p id="c-err" role="alert" style="color:#8A5010;font-weight:700;display:none"></p>
+          <button type="submit" class="btn btn-primary" id="c-send" style="width:100%">Send</button>
+          <p style="font-size:.82rem;color:var(--muted);margin-top:.7rem">We use these details only to reply to your message. We never add you to a mailing list without your permission.</p>
+          </form>
+          <div id="c-ok" role="status" style="display:none;margin-top:.8rem" class="callout"></div>
+          <p id="c-wa" style="display:none;margin-top:.9rem;font-size:.92rem">Prefer WhatsApp? Message us at <a id="c-wa-a" target="_blank" rel="noopener"></a></p>
         </div>
       </div>
     </div>
@@ -52,21 +60,41 @@
 </main>
 <div id="site-footer"></div>
 <script src="/assets/app.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
-  $('#c-send').addEventListener('click',function(){
-    var e=$('#c-err'); e.style.display='none';
-    var name=$('#c-name').value.trim(), email=$('#c-email').value.trim(), msg=$('#c-msg').value.trim();
-    if(!name||!/.+@.+\..+/.test(email)||!msg){e.textContent='Please add your name, a valid email and a message.';e.style.display='block';return;}
-    var topic=$('#c-topic').value, oref=$('#c-ref').value.trim();
-    var full='['+topic+']'+(oref?' (ref: '+oref+')':'')+'\n\n'+msg;
-    var payload={name:name,email:email,message:full,referral:(window.BT&&BT.referral)||''};
-    var btn=$('#c-send'); btn.disabled=true;
-    fetch(BT.worker+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){return r.json();})
-      .then(function(){$('#c-ok').style.display='block';btn.style.display='none';})
-      .catch(function(){e.textContent='Could not send — please try again.';e.style.display='block';btn.disabled=false;});
+  var wa=(window.BT&&BT.whatsapp)||'';
+  if(wa){var d=String(wa).replace(/[^0-9]/g,'');$('#c-wa-a').href='https://wa.me/'+d;$('#c-wa-a').textContent=wa;$('#c-wa').style.display='block';}
+  var MSG={
+    invalid:'Please add your name, a valid email, a reason and a message.',
+    spam:'The spam check did not pass. Please try again.',
+    limit:'Too many messages from your connection. Please try again in an hour.',
+    fail:'Your message did not send. Please try again.',
+    sending:'Sending…'
+  };
+  function err(t){var e=$('#c-err');e.textContent=t;e.style.display='block';}
+  function token(){try{return (window.turnstile&&turnstile.getResponse())||'';}catch(x){return '';}}
+  function reset(){try{if(window.turnstile)turnstile.reset();}catch(x){}}
+  $('#c-form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    $('#c-err').style.display='none';
+    var name=$('#c-name').value.trim(), email=$('#c-email').value.trim(), msg=$('#c-msg').value.trim(), topic=$('#c-topic').value;
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!msg||!topic){err(MSG.invalid);return;}
+    var t=token(); if(!t){err(MSG.spam);return;}
+    var lang='en';try{lang=localStorage.getItem('ba_lang')||'en';}catch(x){}
+    var payload={name:name,company:$('#c-company').value.trim(),email:email,phone:$('#c-phone').value.trim(),reason:topic,ref:$('#c-ref').value.trim(),message:msg,website:$('#c-web').value,token:t,lang:lang,referral:(window.BT&&BT.referral)||''};
+    var btn=$('#c-send'), lab=btn.textContent; btn.disabled=true; btn.textContent=MSG.sending;
+    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(x.ok&&x.j&&x.j.ok){
+          var ok=$('#c-ok');
+          ok.textContent=x.j.ack?'Your message is sent. We emailed you a confirmation, and we reply within the response times on this page.':'Your message is sent. We reply by email within the response times on this page.';
+          ok.style.display='block';$('#c-form').style.display='none';
+        } else { err(MSG[(x.j&&x.j.code)]||MSG.fail); btn.disabled=false; btn.textContent=lab; reset(); }
+      })
+      .catch(function(){err(MSG.fail);btn.disabled=false;btn.textContent=lab;reset();});
   });
 })();
 </script>
