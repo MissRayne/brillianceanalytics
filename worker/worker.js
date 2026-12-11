@@ -510,7 +510,7 @@ async function reconcileReferral(env, order){
 const TESTS = { full:"Full COA (Identity + Purity)", purity:"Purity", identity:"Identity" };
 
 const DISCLOSURE = "";
-const ATTRIBUTION = "Analysis performed by a vetted independent laboratory partner from our network.";
+const ATTRIBUTION = "Analysis performed by a qualified independent laboratory from our network.";   // Dec 10 2026: qualified laboratories, never partner
 const WHITE_LABEL_FEE = 0; // white-label removed — Brilliance always named as independent tester (Oct 21, 2026)
 const REFERRAL_RATE = 0.10;   // referrer earns 10% of each referred client's paid testing, as account credit
 const DEFAULT_SHIP = "Brilliance Analytics C/O Krisstael Rayne, 2322 N Wirtz Dam Rd, Marble Falls, TX 78654-3642";   // per report: strip Brilliance name from the certificate face (client company only)
@@ -1063,7 +1063,7 @@ async function sendSMS(env, to, body) {
   } catch (e) { return { ok: false, error: String(e) }; }
 }
 // ---- BUILD CHECK (Nov 19 2026): which build is running, does the site match, are the standardized rules intact ----
-const BUILD_NO = 222;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
+const BUILD_NO = 224;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
 const BUILD_DATE = "December 10, 2026";
 async function buildCheck(env){
   const st = []; const add = (name, ok) => st.push({ name, ok: !!ok });
@@ -7136,12 +7136,12 @@ function adminPage(orders, accounts, key, W, notifyOn){
   const activeEmails = allEmails.filter(e=>!(acctMap[e]&&acctMap[e].archived));
   const archivedEmails = allEmails.filter(e=>acctMap[e]&&acctMap[e].archived);
   const clientBlocks = (activeEmails.map(blockFor).join("") || `<div style="padding:14px;text-align:center;color:#8a9aa0">No clients yet.</div>`)
-    + (archivedEmails.length ? `<details style="border-top:1px solid #e3e7ea;background:#fafbfc"><summary style="padding:10px 14px;cursor:pointer;font-weight:600;color:#8a949b;font-size:12.5px">Archived <span style="font-weight:400">(${archivedEmails.length})</span></summary>${archivedEmails.map(blockFor).join("")}</details>` : "");
+    + (archivedEmails.length ? `<details id="cliarch" style="border-top:1px solid #e3e7ea;background:#fafbfc"><summary style="padding:10px 14px;cursor:pointer;font-weight:600;color:#8a949b;font-size:12.5px">Archived <span style="font-weight:400">(${archivedEmails.length})</span></summary>${archivedEmails.map(blockFor).join("")}</details>` : "");
 
-  const clientsSection = `<details open style="margin:8px 0 18px;border:1px solid #e3e7ea;border-radius:8px;background:#fff;overflow:hidden">
-    <summary style="padding:11px 14px;cursor:pointer;font-weight:600;color:#2b3a42;font-size:13px">Clients <span style="color:#8a949b;font-weight:400">(${allEmails.length})</span></summary>
+  const clientsSection = `<details id="clientsBox" ontoggle="if(this.open){filterClients();var q=document.getElementById('cliq');if(q)q.focus();}" style="margin:8px 0 18px;border:1px solid #e3e7ea;border-radius:8px;background:#fff;overflow:hidden">
+    <summary style="padding:11px 14px;cursor:pointer;font-weight:600;color:#2b3a42;font-size:13px">Clients <span style="color:#8a949b;font-weight:400">(${allEmails.length})</span> <span style="color:#8a949b;font-weight:400">&#9662; tap to open and search</span></summary>
     <input id="cliq" oninput="filterClients()" placeholder="Search — company, email, contact…" style="display:block;width:calc(100% - 28px);margin:8px 14px 2px;padding:7px 11px;border:1px solid #dce1e4;border-radius:6px;font-size:13px;box-sizing:border-box">
-    <div id="clientlist">${clientBlocks}</div>
+    <div id="climore" style="display:none;padding:4px 14px 8px;font-size:12.5px;color:#5b6b73"></div><div id="clientlist">${clientBlocks}</div>
   </details>`;
 
   const statusChips=Object.keys(byStatus).map(k=>`${esc(k)} ${byStatus[k]}`).join(" · ");
@@ -7242,7 +7242,7 @@ function adminPage(orders, accounts, key, W, notifyOn){
       .then(function(r){return r.json();}).then(function(d){btn.textContent=(d&&d.ok)?'Sent to you \\u2713':'Failed';setTimeout(function(){btn.disabled=false;btn.textContent=o;},2500);})
       .catch(function(){btn.textContent='Error';setTimeout(function(){btn.disabled=false;btn.textContent=o;},2500);});}
   function filterOrders(){var q=(document.getElementById('ordq').value||'').toLowerCase();var t=document.getElementById('ordtbl');if(!t)return;var secs=t.querySelectorAll('details');secs.forEach(function(d){var rows=d.querySelectorAll('tr');var shown=0;for(var i=1;i<rows.length;i++){var cols=rows[i].querySelectorAll('td');if(cols.length<3)continue;var txt=rows[i].textContent.toLowerCase();var hit=(!q||txt.indexOf(q)>-1);rows[i].style.display=hit?'':'none';if(hit)shown++;}if(q){d.open=shown>0;d.style.display=shown>0?'':'none';}else{d.style.display='';}});}
-  function filterClients(){var q=(document.getElementById('cliq').value||'').toLowerCase();var list=document.getElementById('clientlist');if(!list)return;var blocks=list.children;for(var i=0;i<blocks.length;i++){var b=blocks[i];var hit=(!q||b.textContent.toLowerCase().indexOf(q)>-1);b.style.display=hit?'':'none';if(q&&hit&&b.tagName==='DETAILS')b.open=true;if(!q&&b.tagName==='DETAILS')b.open=false;}}
+  function filterClients(){var q=(document.getElementById('cliq').value||'').toLowerCase().trim();var list=document.getElementById('clientlist');if(!list)return;var blocks=list.children,LIM=15,shown=0,total=0;for(var i=0;i<blocks.length;i++){var b=blocks[i];var cli=b.tagName==='DETAILS'&&b.id!=='cliarch';if(cli)total++;var hit=(!q||b.textContent.toLowerCase().indexOf(q)>-1);if(!q&&cli)hit=shown<LIM;if(hit&&cli)shown++;b.style.display=hit?'':'none';if(b.tagName==='DETAILS'&&b.open)b.open=false;}var m=document.getElementById('climore');if(m){m.textContent=(!q&&total>LIM)?('Showing '+LIM+' of '+total+' clients. Type a name, company or email to find the rest.'):((q&&!shown)?'No client matches.':'');m.style.display=m.textContent?'':'none';}}
   function delClient(btn){var email=btn.getAttribute('data-email');var warn=btn.getAttribute('data-warn')||('Delete '+email+'? This cannot be undone.');
     if(!confirm(warn))return;
     btn.disabled=true;btn.textContent='Deleting…';
@@ -7265,7 +7265,7 @@ function adminPage(orders, accounts, key, W, notifyOn){
     list.parentNode.insertBefore(bar, list);
     function blocks(){ return Array.prototype.filter.call(list.children, function(el){return el.tagName==='DETAILS';}); }
     function focusOne(target){ blocks().forEach(function(b){ if(b!==target) b.style.display='none'; }); if(q) q.style.display='none'; bar.style.display='block'; try{target.scrollIntoView({block:'start'});}catch(e){} }
-    function unfocus(){ blocks().forEach(function(b){ b.style.display=''; b.open=false; }); if(q){ q.style.display=''; q.value=''; } bar.style.display='none'; }
+    function unfocus(){ blocks().forEach(function(b){ b.style.display=''; b.open=false; }); if(q){ q.style.display=''; q.value=''; } bar.style.display='none'; if(typeof filterClients==='function') filterClients(); }
     window.__unfocusClients=unfocus;
     bar.firstChild.addEventListener('click', function(e){ e.preventDefault(); unfocus(); });
     blocks().forEach(function(b){ b.addEventListener('toggle', function(){ if(b.open){ focusOne(b); } else if(bar.style.display==='block'){ unfocus(); } }); });

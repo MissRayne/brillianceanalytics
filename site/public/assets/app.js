@@ -14,19 +14,7 @@ window.BT = {
      Any element with data-copy="<key>" is filled from this list.
      Change the text once below and it updates on every page.
      ============================================================ */
-  copy: {
-    // the number of labs that can hold the mark at one time
-    maxLabs: "five",
-
-    // hero sub-headline (home page)
-    heroSub: "Send us your product. We route it only to laboratories that meet The Brilliance Analytics Standard, with validated methods and blind cross-checks we run without warning. Then we give you a certificate anyone can open and confirm is real &mdash; one that cannot be copied or faked.",
-
-    // the FULL standard a lab must meet (used in the “why so few labs” / standard sections)
-    labBar: "A Brilliance lab has to earn its place. We have every batch tested by qualified labs across the US, including labs accredited to ISO/IEC 17025 for peptide testing. Every partner runs validated and documented methods, keeps a documented chain of custody for every sample, and passes blind cross-check samples we send without warning to prove &mdash; continuously &mdash; that their results are accurate. No more than five laboratories hold that status at any one time.",
-
-    // the SHORT version of the standard (used in bullets / tight spaces)
-    labBarShort: "method-validated, with a documented chain of custody and blind cross-checks we run without warning &mdash; and no more than five labs qualify at a time."
-  }
+  copy: {}
 };
 
 (function(){
@@ -55,6 +43,7 @@ window.BT = {
   + '<div class="nav-drawer" id="navDrawer" hidden>'
   +   '<a href="/account"><b>My account</b> (client login)</a>'
   +   '<a href="/order/">Order a test</a>'
+  +   '<a href="/how-it-works/#pricing">Pricing</a>'
   +   '<a href="/verify/">Verify a COA</a>'
   +   '<a href="/coa/EXAMPLE" target="_blank" rel="noopener">See an example certificate</a>'
   +   '<a href="/program/">Partner Program (sellers)</a>'
@@ -77,13 +66,13 @@ window.BT = {
   +   '<p>Qualify. Verify. Trust. &mdash; building a higher standard for independent research-product verification, laboratory accountability, and analytical integrity. The Standard Behind the Science.</p></div>'
   + '<div><h4>Testing</h4>'
   +   '<a href="/how-it-works/">How it works</a>'
-  +   '<a href="/order/">Order a test</a><a href="/program/">Partner Program</a><a href="/certificate-opportunity/">Earn with certificates</a><a href="/verify/">Verify a COA</a><a href="/standard/">The Brilliance Analytics Standard</a><a href="/standards/">Qualification standards</a><a href="/partners/">Manufacturers &amp; labs</a></div>'
+  +   '<a href="/order/">Order a test</a><a href="/how-it-works/#pricing">Pricing</a><a href="/program/">Partner Program</a><a href="/certificate-opportunity/">Earn with certificates</a><a href="/verify/">Verify a COA</a><a href="/standard/">The Brilliance Analytics Standard</a><a href="/standards/">Qualification standards</a><a href="/partners/">Manufacturers &amp; labs</a></div>'
   + '<div><h4>Company</h4>'
   +   '<a href="/about/">About &amp; methods</a>'
   +   '<a href="/faq/">FAQ</a></div>'
   + '<div><h4>Your account</h4>'
   +   '<a href="/account">Sign in to your account</a>'
-  +   '<a href="'+BT.worker+'/register">Create an account</a>'
+  +   '<a href="/register">Create an account</a>'
   +   '<a href="'+BT.worker+'/admin">Back office (owner)</a></div>'
   + '<div><h4>Support</h4>'
   +   '<a href="/contact/">Contact us</a>'
@@ -99,6 +88,7 @@ window.BT = {
   +   '<span>Purity &middot; Identity &middot; Content &nbsp;·&nbsp; <a href="'+BT.worker+'/admin" style="display:inline-block;background:var(--ocean-deep,#0091C7);color:#fff;padding:7px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px">Owner Console</a></span></div>'
   + '</div></footer>';
 
+  window.__BA_CHROME = { header: header, footer: footer };   // read by the build to put the same menu and footer into each page's HTML (search crawlers)
   var mount = document.getElementById('site-header');
   if(mount) mount.outerHTML = header; else document.body.insertAdjacentHTML('afterbegin', header);
   var fmount = document.getElementById('site-footer');
