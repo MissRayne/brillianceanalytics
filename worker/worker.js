@@ -1063,8 +1063,8 @@ async function sendSMS(env, to, body) {
   } catch (e) { return { ok: false, error: String(e) }; }
 }
 // ---- BUILD CHECK (Nov 19 2026): which build is running, does the site match, are the standardized rules intact ----
-const BUILD_NO = 226;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
-const BUILD_DATE = "December 10, 2026";
+const BUILD_NO = 227;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
+const BUILD_DATE = "December 11, 2026";
 async function buildCheck(env){
   const st = []; const add = (name, ok) => st.push({ name, ok: !!ok });
   try {
