@@ -92,7 +92,7 @@
     if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!msg||!topic){err(MSG.invalid);return;}
     var t=token(); if(!t){err(MSG.spam);return;}
     var lang='en';try{lang=localStorage.getItem('ba_lang')||'en';}catch(x){}
-    var payload={name:name,company:$('#c-company').value.trim(),email:email,phone:$('#c-phone').value.trim(),reason:topic,ref:$('#c-ref').value.trim(),message:msg,website:$('#c-web').value,token:t,lang:lang,referral:(window.BT&&BT.referral)||''};
+    var payload={name:name,company:$('#c-company').value.trim(),email:email,phone:$('#c-phone').value.trim(),reason:topic,ref:$('#c-ref').value.trim(),message:msg,website:$('#c-web').value,token:t,lang:lang,referral:(window.BT&&BT.referral)||'',source:(window.baSource&&baSource())||null};
     var btn=$('#c-send'), lab=btn.textContent; btn.disabled=true; btn.textContent=MSG.sending;
     fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})

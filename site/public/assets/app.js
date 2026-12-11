@@ -119,6 +119,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 /* wire "example certificate" links to the worker's live example */
 document.querySelectorAll('.js-example').forEach(function(a){ a.href = '/coa/EXAMPLE'; a.target='_blank'; a.rel='noopener'; });
 
+/* first-visit source (see /assets/src.js) */
+(function(){try{var s=document.createElement('script');s.src='/assets/src.js';document.head.appendChild(s);}catch(e){}})();
 /* capture a referral code from ?ref= on ANY page, persist it, expose on BT */
 (function(){
   try{

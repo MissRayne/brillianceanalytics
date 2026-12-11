@@ -1063,7 +1063,7 @@ async function sendSMS(env, to, body) {
   } catch (e) { return { ok: false, error: String(e) }; }
 }
 // ---- BUILD CHECK (Nov 19 2026): which build is running, does the site match, are the standardized rules intact ----
-const BUILD_NO = 224;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
+const BUILD_NO = 225;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
 const BUILD_DATE = "December 10, 2026";
 async function buildCheck(env){
   const st = []; const add = (name, ok) => st.push({ name, ok: !!ok });
@@ -6397,6 +6397,14 @@ const CONTACT_X = {
   fr: { s: "nous avons bien reçu votre message", t: "Votre message nous est parvenu", hi: "Bonjour {name},", b: "Merci d'avoir contacté Brilliance Analytics au sujet de {reason}. Notre équipe lit chaque message et répond par e-mail dans les délais de réponse indiqués sur notre page Contact.", c: "Votre message :",
         r: {"Testing services":"services d'analyse","Certificates":"certificats","Supplier or wholesale partnership":"un partenariat fournisseur ou grossiste","Referral opportunity":"une opportunité de recommandation","Existing order":"une commande existante","Rush order":"une commande urgente","Technical question":"une question technique","General inquiry":"une demande générale"} }
 };
+function cleanSource(v){
+  // first-visit source sent by the site (/assets/src.js); plain text only
+  if (!v || typeof v !== "object") return null;
+  const c = (x, n) => String(x == null ? "" : x).replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
+  const o = { s: c(v.s, 40), d: c(v.d, 80), r: c(v.r, 40), l: c(v.l, 80), t: c(v.t, 10) };
+  return o.s ? o : null;
+}
+function sourceText(src){ if (!src || !src.s) return "Not recorded"; return src.s + (src.d && src.d.toLowerCase() !== src.s.toLowerCase() ? " (" + src.d + ")" : "") + (src.r ? ", partner code " + src.r : ""); }
 async function turnstileOk(env, token, ip){
   if (!env.TURNSTILE_SECRET) return false;
   if (!token || String(token).length > 2048) return false;
@@ -6504,7 +6512,7 @@ function registerPage(){
   </div>
   <script>
   async function reg(e){e.preventDefault();m.textContent='Creating your account...';
-    const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:document.getElementById('n').value,lang:(function(){try{return localStorage.getItem('ba_lang')||'';}catch(e){return '';}})(),email:e.target.querySelector('#e').value,password:document.getElementById('p').value,ref:(new URLSearchParams(location.search).get('ref')||'')})});
+    const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:document.getElementById('n').value,lang:(function(){try{return localStorage.getItem('ba_lang')||'';}catch(e){return '';}})(),email:e.target.querySelector('#e').value,password:document.getElementById('p').value,ref:(new URLSearchParams(location.search).get('ref')||''),source:(function(){try{return JSON.parse(localStorage.getItem('ba_src')||'null');}catch(e){return null;}})()})});
     const j=await r.json(); if(r.ok){location.href='/account?token='+j.token;} else {m.textContent=j.error||'Error';} return false;}
   </script>`);
 }
@@ -9812,11 +9820,19 @@ const __BA_HANDLER = {
         const list = await env.REFCODES.list({ prefix: "msg:" });
         const recs = []; for (const k of list.keys.slice(-200)) { const m = await getJSON(env, k.name); if (m) recs.push(m); }
         recs.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+        const _ords = await listAllOrders(env); const _by = {};
+        for (const o of _ords) { if (!o || !o.email || o.internal) continue; const e = String(o.email).toLowerCase(); const t = Number(o.price) || 0; const pa = o.paid ? t : Math.min(Number(o.amountPaid) || 0, t); const x = _by[e] || (_by[e] = { n: 0, paid: 0 }); x.n++; x.paid += pa; }
+        const outcome = (m) => { const x = _by[String(m.email || "").toLowerCase()]; if (!x) return '<span style="color:#6b7280">No order yet</span>'; return '<b style="color:#1f7a5a">Client: ' + x.n + (x.n === 1 ? ' order' : ' orders') + ', ' + money(Math.round(x.paid * 100) / 100) + ' paid</b>'; };
+        const n = recs.length, won = recs.filter(m => _by[String(m.email || "").toLowerCase()]).length;
+        const bySrc = {}; recs.forEach(m => { const k = (m.source && m.source.s) || "Not recorded"; const v = bySrc[k] || (bySrc[k] = { n: 0, won: 0, paid: 0 }); v.n++; const x = _by[String(m.email || "").toLowerCase()]; if (x) { v.won++; v.paid += x.paid; } });
+        const srcRows = Object.keys(bySrc).sort((a, b) => bySrc[b].n - bySrc[a].n).map(k => '<tr><td>' + esc(k) + '</td><td>' + bySrc[k].n + '</td><td>' + bySrc[k].won + '</td><td>' + money(Math.round(bySrc[k].paid * 100) / 100) + '</td></tr>').join("");
+        const summary = n ? '<div class="card" style="margin:0 0 14px"><div style="font-weight:700;margin-bottom:6px">Where messages came from</div><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">Came from</th><th style="text-align:left">Messages</th><th style="text-align:left">Became clients</th><th style="text-align:left">Paid</th></tr>' + srcRows + '</table><div style="font-size:13px;color:#6b7280;margin-top:6px">' + won + ' of ' + n + ' messages came from people who have ordered.</div></div>' : "";
         const card = (m) => '<div class="card" style="margin:0 0 12px"><div style="font-size:13px;color:#6b7280">' + esc(fmtDate(m.at)) + ' \u00b7 ' + esc(m.reason || "") + (m.sent ? "" : ' \u00b7 <b style="color:#8A5010">email to you did not send</b>') + '</div>'
           + '<div style="font-weight:700;margin:4px 0">' + esc(m.name || "") + (m.company ? ", " + esc(m.company) : "") + '</div>'
           + '<div style="font-size:14px"><a href="mailto:' + esc(m.email || "") + '">' + esc(m.email || "") + '</a>' + (m.phone ? ' \u00b7 ' + esc(m.phone) : "") + (m.ref ? ' \u00b7 order ' + esc(m.ref) : "") + '</div>'
+          + '<div style="font-size:13px;margin-top:6px">Came from: <b>' + esc(sourceText(m.source)) + '</b> \u00b7 ' + outcome(m) + '</div>'
           + '<p style="white-space:pre-wrap;margin:8px 0 0">' + esc(m.message || "") + '</p></div>';
-        return H(shell("Website messages \u2014 " + BRAND, '<h2>Website messages</h2><p style="color:#6b7280;font-size:14px">Every message sent from the Contact page, newest first. Each one also went to your inbox.</p>' + (recs.length ? recs.map(card).join("") : '<div class="card">No messages yet.</div>'), true));
+        return H(shell("Website messages \u2014 " + BRAND, '<h2>Website messages</h2><p style="color:#6b7280;font-size:14px">Every message sent from the Contact page, newest first. Each one also went to your inbox. "Came from" is where the person first found the website.</p>' + summary + (recs.length ? recs.map(card).join("") : '<div class="card">No messages yet.</div>'), true));
       }
       if (p === "/admin/notify") {
         if (url.searchParams.get("key") !== env.ADMIN_KEY) return H(adminLogin());
@@ -11273,6 +11289,7 @@ const __BA_HANDLER = {
         const isNew = !acct;
         if (!acct) acct = { email, phone: phoneRaw, contact: (email ? "email" : "phone"), role: "client", createdAt: now(), orders: [], lifetimeVials: 0, firstVialUsed: false, lotSeq: 0 };
         if (phoneRaw && !acct.phone) acct.phone = phoneRaw;
+        if (!acct.source) { const _src = cleanSource(b.source); if (_src) acct.source = _src; }
         // ---- account protection: every email account has a password; orders require sign-in once one is set ----
         let authed = false; if (b.token) { const sess = await getJSON(env, `sess:${b.token}`); authed = !!(sess && sess.email === email); }
         const byOwner = !!(b.adminKey && env.ADMIN_KEY && b.adminKey === env.ADMIN_KEY);   // order entered in the owner console
@@ -12273,6 +12290,7 @@ const __BA_HANDLER = {
         const acct = existing || { email, role: "client", createdAt: now(), orders: [], lifetimeVials: 0, firstVialUsed: false, lotSeq: 0 };
         acct.pw = await hashPw(b.password);
         if (b.name) acct.name = String(b.name).trim();
+        if (!acct.source) { const _src = cleanSource(b.source); if (_src) acct.source = _src; }
         if (!existing && b.ref) { try { await linkReferral(env, acct, email, b.ref, b.name); } catch(e){} }
         await ensureRefCode(env, acct);
         await putJSON(env, key, acct);
@@ -13280,10 +13298,10 @@ small{color:#6b7280}
         if (!(await turnstileOk(env, b.token, ip))) return J({ ok: false, code: "spam" }, 403);
         await env.REFCODES.put(rk, String(used + 1), { expirationTtl: 7200 });
         const id = new Date().toISOString().replace(/[-:.TZ]/g, "") + Math.random().toString(36).slice(2, 6);
-        const rec = { id, at: now(), name, company, email, phone, reason, ref, message, lang, country: (req.cf && req.cf.country) || "", sent: false, ack: false };
+        const rec = { id, at: now(), name, company, email, phone, reason, ref, message, lang, country: (req.cf && req.cf.country) || "", source: cleanSource(b.source), sent: false, ack: false };
         const row = (k, v) => v ? '<tr><td style="padding:4px 10px 4px 0;color:#6b7280;vertical-align:top">' + k + '</td><td style="padding:4px 0"><b>' + esc(v) + '</b></td></tr>' : "";
         const ownerHtml = emailShell(env, "/img/backoffice-wm.jpg", "New message from your website \u2709\ufe0f",
-          '<table style="border-collapse:collapse;font-size:14px">' + row("Reason", reason) + row("Name", name) + row("Company", company) + row("Email", email) + row("Phone", phone) + row("Order", ref) + row("Language", lang) + '</table>'
+          '<table style="border-collapse:collapse;font-size:14px">' + row("Reason", reason) + row("Name", name) + row("Company", company) + row("Email", email) + row("Phone", phone) + row("Order", ref) + row("Language", lang) + row("Came from", sourceText(rec.source)) + '</table>'
           + '<p style="background:#f4fafb;border-radius:8px;padding:12px 14px;white-space:pre-wrap">' + esc(message) + '</p><p style="font-size:13px;color:#6b7280">Reply to this email to answer ' + esc(name) + ' directly.</p>');
         const sent = await sendMail(env, { to: OWNER_INBOX, subject: BRAND + " \u2014 " + reason + " from " + name + (company ? " (" + company + ")" : ""), html: ownerHtml, kind: "owner", replyTo: email });
         rec.sent = !!(sent && sent.ok);

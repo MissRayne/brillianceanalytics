@@ -468,6 +468,7 @@
       payload.pubAgree=!!($('#rvPub')&&$('#rvPub').checked);
       btn.disabled=true; btn.textContent='Placing your order\u2026';
     var order={created:new Date().toISOString(),qty:samples.length,total:c.total,name:name,email:ACCT.email,company:payload.company,samples:samples};
+      try{payload.source=(window.baSource&&baSource())||null;}catch(e){}
       fetch(BT.worker+'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){return r.json();})
         .then(function(d){if(!d||!d.ref){re.textContent=(d&&d.error)?d.error:'Your order did not go through. Nothing was saved. Please press Place my order again.';re.style.display='block';btn.disabled=false;btn.textContent='Place my order';return;}order.ref=d.ref;if(d&&typeof d.price==='number')order.total=d.price;order.ship=(d&&d.ship)||'';order.serverSamples=(d&&d.samples)||null;order.backoffice=(d&&d.backoffice)||'';$('#review').style.display='none';showConfirm(order);})
