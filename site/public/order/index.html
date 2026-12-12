@@ -52,9 +52,7 @@
       <div>
         <h3 style="font-family:var(--serif);margin:0 0 .6rem">Your company &amp; contact</h3>
         <div class="field"><label>Company name <small>(the business — shown on your certificate)</small></label><input id="company" autocomplete="organization"></div>
-        <div class="field" id="holderBox"><label>Certificate holder company <small>(optional: the client you are ordering for)</small></label><input id="certHolder" autocomplete="off" placeholder="Leave blank if the certificate is for your company">
-          <div class="row2" style="margin-top:.5rem"><div><label style="font-size:.85rem">Client email <small>(optional)</small></label><input id="certHolderEmail" type="email" autocomplete="off"></div><div style="display:flex;align-items:flex-end"><a id="ppLink" href="/account/partner" target="_blank" rel="noopener" style="font-size:.9rem;font-weight:700;color:var(--teal,#0b6c85)">How the Partner Program works.</a></div></div>
-          <small style="display:block;margin-top:.35rem;color:#5b6b73">Certificate #1 is issued in this company's name. For 90 days, that company orders through you.</small></div>
+        
         <div class="row2">
           <div class="field"><label>Contact name <small>(the person)</small></label><input id="name" autocomplete="name"></div>
           <div class="field"><label>Mobile (optional)</label><input id="phone" type="tel" placeholder="+1"></div>
@@ -73,6 +71,9 @@
         </div>
 
         <h3 style="font-family:var(--serif);margin:1.6rem 0 .6rem">Certificates</h3>
+        <div class="field" id="holderBox" style="border:1px solid #cfe6ec;border-radius:12px;padding:1rem;margin:.2rem 0 1rem;background:#f5fbfc"><div style="font-weight:800;color:var(--ocean-deep,#0091C7);margin-bottom:.3rem">Ordering for a client?</div><label>Certificate holder company <small>(optional: the client you are ordering for)</small></label><input id="certHolder" autocomplete="off" placeholder="Leave blank if the certificate is for your company">
+          <div class="row2" style="margin-top:.5rem"><div><label style="font-size:.85rem">Client email <small>(optional)</small></label><input id="certHolderEmail" type="email" autocomplete="off"></div><div style="display:flex;align-items:flex-end"><a id="ppLink" href="/account/partner" target="_blank" rel="noopener" style="font-size:.9rem;font-weight:700;color:var(--teal,#0b6c85)">How the Partner Program works.</a></div></div>
+          <small style="display:block;margin-top:.35rem;color:#5b6b73">Certificate #1 is issued in this company's name. For 90 days, that company orders through you.</small></div>
         <div id="certInfo" style="border:1px solid #bfe3ee;background:#eaf6f9;border-radius:12px;padding:14px 16px;margin-bottom:.9rem">
           <div style="font-weight:800;font-size:1rem;margin-bottom:.2rem">Certificates for your buyers</div>
           <div style="font-size:.85rem;color:var(--muted)">When your vials arrive, you&rsquo;ll add certificates in your account for every company that buys this batch &mdash; each in its own company name. They go on the same invoice as your test, so you pay once.</div>
