@@ -1063,7 +1063,7 @@ async function sendSMS(env, to, body) {
   } catch (e) { return { ok: false, error: String(e) }; }
 }
 // ---- BUILD CHECK (Nov 19 2026): which build is running, does the site match, are the standardized rules intact ----
-const BUILD_NO = 227;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
+const BUILD_NO = 228;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
 const BUILD_DATE = "December 11, 2026";
 async function buildCheck(env){
   const st = []; const add = (name, ok) => st.push({ name, ok: !!ok });
@@ -6891,7 +6891,7 @@ function accountPage(acct, orders, receipts, token, coaByKey, payBase, siteUrl, 
     </div>
 
     <div class="card" style="text-align:center;background:#eaf6f9;border:1px solid #2b9fb3">
-      <a href="${site}/order/?token=${T}" style="display:inline-block;background:#2b9fb3;color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:800;font-size:1.05rem;margin:4px">Order a test &rarr;</a>
+      <a href="${site}/order/?token=${T}" style="display:inline-block;background:#2b9fb3;color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:800;font-size:1.05rem;margin:4px">Order a test &rarr;</a> <a href="/account/partner?token=${T}" style="display:inline-block;background:#fff;color:#1f7e90;border:2px solid #2b9fb3;padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px">Your business plan &rarr;</a>
       ${certUnlocked ? `<a href="/cobrand-request?e=${encodeURIComponent(acct.email)}&t=${T}" style="display:inline-block;background:#fff;color:#1f7e90;border:2px solid #2b9fb3;padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px">+ Add a certificate holder</a>` : ""}
     </div>
 

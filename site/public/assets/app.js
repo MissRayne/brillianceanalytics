@@ -6,8 +6,9 @@ window.BT = {
   site: "https://brillianceanalytics.com",
   worker: "https://brillianceanalytics-mail.brillianceonline.workers.dev",
   whatsapp: "",                         // WhatsApp Business number for the Contact page; leave "" to hide it
-  phone: "",                            // no public phone yet — leave "" to hide it
-  phoneHref: "",
+  phone: "1-888-872-9885", // toll-free line (RingCentral, live Dec 11 2026)
+  phoneHref: "tel:+18888729885",
+    telegram: "/telegram", // goes to the Telegram bot (see _redirects)
 
   /* ============================================================
      EDIT HERE to change these statements EVERYWHERE on the site.
@@ -76,7 +77,8 @@ window.BT = {
   +   '<a href="'+BT.worker+'/admin">Back office (owner)</a></div>'
   + '<div><h4>Support</h4>'
   +   '<a href="/contact/">Contact us</a>'
-  +   (BT.phone ? '<a href="'+BT.phoneHref+'">'+BT.phone+'</a>' : '')
+  +   (BT.phone ? '<a href="'+BT.phoneHref+'">Call '+BT.phone+'</a>' : '')
+  +   '<a href="'+BT.telegram+'" target="_blank" rel="noopener">Ask us on Telegram</a>'
   +   '<a href="/terms/">Terms of Service</a>'
   +   '<a href="/privacy/">Privacy Policy</a>'
   +   '<a href="/refunds/">Refund Policy</a>'
@@ -88,7 +90,8 @@ window.BT = {
   +   '<span>Purity &middot; Identity &middot; Content &nbsp;·&nbsp; <a href="'+BT.worker+'/admin" style="display:inline-block;background:var(--ocean-deep,#0091C7);color:#fff;padding:7px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px">Owner Console</a></span></div>'
   + '</div></footer>';
 
-  window.__BA_CHROME = { header: header, footer: footer };   // read by the build to put the same menu and footer into each page's HTML (search crawlers)
+  window.__BA_CHROME = { header: header, footer: footer };
+   // read by the build to put the same menu and footer into each page's HTML (search crawlers)
   var mount = document.getElementById('site-header');
   if(mount) mount.outerHTML = header; else document.body.insertAdjacentHTML('afterbegin', header);
   var fmount = document.getElementById('site-footer');

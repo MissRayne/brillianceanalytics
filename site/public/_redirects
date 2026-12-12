@@ -13,3 +13,5 @@
 /referral/ / 301
 /suppliers /testing-request/ 301
 /suppliers/ /testing-request/ 301
+/telegram https://t.me/BrillianceAnalyticsAIbot 302
+/telegram/ https://t.me/BrillianceAnalyticsAIbot 302
