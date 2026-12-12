@@ -102,10 +102,16 @@
           <div style="font-size:.78rem;color:var(--muted);margin-top:.25rem">Ship your vials any time. Once we receive them, we email your invoice (from Relay Bank in the name of Brilliance Analytics). Pay in full by card — Visa or Mastercard, credit or debit, including crypto debit cards; a 3% fee applies — or by bank wire, in USD. Testing — begins after payment.</div>
         </div>
         <div class="field" id="promoField"><label for="promoCode">Code <small>(optional)</small></label>
-          <div style="display:flex;gap:.5rem;align-items:stretch"><input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Enter a code if you have one" style="flex:1 1 auto;min-width:0;text-transform:uppercase"><button type="button" id="promoApply" class="btn" style="flex:0 0 auto;background:#fff;color:var(--ocean-deep,#0091C7);border:1px solid var(--ocean-deep,#0091C7);padding:.55rem 1.1rem">Apply</button></div>
+          <div style="display:flex;gap:.5rem;align-items:stretch"><input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Enter a code if you have one" style="flex:1 1 auto;min-width:0;text-transform:uppercase"><button type="button" id="promoApply" class="btn" style="flex:0 0 auto;width:auto;background:#fff;color:var(--ocean-deep,#0091C7);border:1px solid var(--ocean-deep,#0091C7);padding:.55rem 1.1rem">Apply</button></div>
           <div id="promoMsg" style="font-size:.88rem;font-weight:700;margin-top:.35rem;display:none"></div>
         </div>
         <div id="runBar" style="position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:center;align-items:center;gap:18px;background:rgba(255,255,255,.97);border-top:1px solid #bfe3ee;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,60,80,.10)"><span style="font-weight:700;color:#3a4650">Total so far <span id="runMeta" style="font-weight:400;color:var(--muted);font-size:.85rem"></span></span><span id="runTotal" style="font-family:var(--serif);font-size:1.5rem;color:var(--ocean-deep,#0091C7)">$0</span></div>
+        <div id="acctBox" style="display:none;border:1px solid #cfe6ec;background:#f4fafb;border-radius:12px;padding:14px 16px;margin:1rem 0">
+          <h3 style="font-family:var(--serif);margin:0 0 .3rem">Your account</h3>
+          <p style="margin:0 0 .7rem;font-size:.92rem;color:#3a4650">Your email and a password set up your account with everything above. Already have an account? Use the same email and password.</p>
+          <div class="field"><label for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="email" maxlength="200"></div>
+          <div class="field"><label for="acPw">Password <small>(8+ characters)</small></label><input id="acPw" type="password" autocomplete="new-password" maxlength="200"><label style="font-weight:400;font-size:.85rem;margin-top:4px;display:block"><input type="checkbox" style="width:auto;margin-right:6px" onchange="document.getElementById('acPw').type=this.checked?'text':'password'">Show password</label></div>
+        </div>
         <p id="err" style="color:#8A5010;font-weight:700;margin:.8rem 0;display:none"></p>
         <button class="btn btn-primary" id="submit" style="width:100%">Review my order</button>
       </div>
@@ -240,6 +246,7 @@
       m.style.display='none';
       if(!v('.n-co')||!v('.n-cn')||!v('.n-em')||!v('.n-ct')||!v('.n-id')){say('Please fill in all five boxes.');return;}
       if(!nf.querySelector('.n-ok').checked){say('Please tick the box to certify this information.');return;}
+      if(ACCT&&ACCT.guest){ var tid='tmp'+(++GUEST_SEQ); GUEST_COS.push({id:tid,company:v('.n-co'),contact_name:v('.n-cn'),contact_email:v('.n-em'),country:v('.n-ct'),regid:v('.n-id')}); ACCT.cobrandLinks=ACCT.cobrandLinks||[]; ACCT.cobrandLinks.push({id:tid,company_name:v('.n-co')}); $$('.certco .cco').forEach(function(s2){var keep=s2.value;s2.innerHTML=certCoOpts(keep);}); sel.innerHTML=certCoOpts(tid); nf.style.display='none'; nf.querySelectorAll('input').forEach(function(i){if(i.type==='checkbox')i.checked=false;else i.value='';}); calc(); return; }
       btn.disabled=true;btn.textContent='Saving\u2026';
       fetch(BT.worker+'/api/cobrand-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ACCT.email,token:ACCT.session||'',adminKey:(window.BA_OWNER?window.BA_OWNER.key:''),company:v('.n-co'),contact_name:v('.n-cn'),contact_email:v('.n-em'),country:v('.n-ct'),regid:v('.n-id'),certify:true})})
         .then(function(r){return r.json();})
@@ -297,7 +304,7 @@
     var code=promoTyped(), b=$('#promoApply');
     if(!code){PROMO=null;promoSay('');calc();if(done)done(true);return;}
     if(PROMO&&PROMO.code===code){if(done)done(true);return;}
-    if(!ACCT||!ACCT.email){promoSay('Please look up your account first.');if(done)done(false);return;}
+    if(!ACCT||!ACCT.email){promoSay('Enter your email in the "Your account" box at the bottom first.');if(done)done(false);return;}
     if(b){b.disabled=true;}
     fetch(BT.worker+'/api/promo-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:ACCT.email,code:code})})
       .then(function(r){return r.json();}).catch(function(){return null;})
@@ -359,7 +366,7 @@
       return fetch(BT.worker+'/api/tier?email='+encodeURIComponent(email)+(session?'&token='+encodeURIComponent(session):'')+(function(){try{var r=new URLSearchParams(location.search).get('ref')||localStorage.getItem('ba_ref')||'';return r?'&ref='+encodeURIComponent(r):'';}catch(e){return '';}})(),{headers:(window.BA_OWNER?{'x-owner-key':window.BA_OWNER.key}:{})})
       .then(function(r){return r.json();})
       .then(function(j){
-        ACCT={email:email,session:session||'',newPassword:newPw||'',lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:j.cobrandLinks||[],certUnlocked:!!j.certUnlocked,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||""};
+        ACCT={email:email,session:session||'',newPassword:newPw||'',lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:j.cobrandLinks||[],certUnlocked:true,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||""};
         var b=$('#tierBanner');
         if(ACCT.promo){
           b.innerHTML='<b>Wholesale rate active.</b> '+money(ACCT.promo.rate)+'/test. Keep testing 10+ vials a month to hold it.';
@@ -396,7 +403,7 @@
   $('#submit').addEventListener('click',function(){
     var e=$('#err'); e.style.display='none';
     var pc=promoTyped(); if(ACCT&&pc&&!(PROMO&&PROMO.code===pc)){ promoCheck(function(ok){ if(ok){$('#submit').click();return;} e.textContent='The code in the Code box was not applied. Correct it or clear the box, then press Review my order again.';e.style.display='block';var pf=$('#promoCode');if(pf)pf.scrollIntoView({behavior:'smooth',block:'center'}); }); return; }
-    if(!ACCT){e.textContent='Please look up your account first.';e.style.display='block';return;}
+    if(!ACCT){e.textContent='Enter your email in the "Your account" box at the bottom first.';e.style.display='block';return;}
     if(!$('#name').value.trim()){e.textContent='One thing is missing: type your name in the "Contact name" box above, then press Review my order again.';e.style.display='block';var nf=$('#name');nf.style.borderColor='#8A5010';nf.style.boxShadow='0 0 0 3px rgba(138,80,16,.18)';nf.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){nf.focus();},350);nf.addEventListener('input',function(){nf.style.borderColor='';nf.style.boxShadow='';e.style.display='none';},{once:true});return;}
     var name=$('#name').value.trim();
     // collect second-company assignments by peptide index
@@ -500,7 +507,7 @@
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(j){
       if(!j.ok||!j.email) throw 0;
-      ACCT={email:j.email,session:token,lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:j.cobrandLinks||[],certUnlocked:!!j.certUnlocked,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||"",firstEligible:!!j.firstEligible};
+      ACCT={email:j.email,session:token,lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:j.cobrandLinks||[],certUnlocked:true,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||"",firstEligible:!!j.firstEligible};
       var b=$('#tierBanner');
       if(b){ if(ACCT.promo){ b.innerHTML='<b>Wholesale rate active.</b> '+money(ACCT.promo.rate)+'/test. Keep testing 10+ vials a month to hold it.'; }
         else { var priceNext=(typeof j.priceNext==='number')?j.priceNext:reportPriceAt(ACCT.lifetimeVials+1);
@@ -514,6 +521,57 @@
     .catch(function(){ /* token invalid/expired — leave the normal account step in place */ });
   }
   (function(){ try{ var tk=new URLSearchParams(location.search).get('token'); if(tk) startLoggedIn(tk); }catch(e){} })();
+  // Dec 11 2026 (Krisstael): anyone can fill in the order sheet without signing in first; email and password at the bottom set up the account.
+  var GUEST_COS=[], GUEST_SEQ=0;
+  function guestStart(){
+    ACCT={guest:true,email:'',session:'',newPassword:'',lifetimeVials:0,firstVialUsed:false,found:false,promo:null,credit:0,tierBase:0,cobrandLinks:[],certUnlocked:true,house:false,cobrandFee:75,refRate:0,company:'',firstEligible:true};
+    var b=$('#tierBanner'); if(b) b.innerHTML='<b>Testing is $245 per batch, with purity, content and identity by mass spectrometry included.</b> Certificates for your buyers are $75 each.';
+    if($('#gate')) $('#gate').style.display='none';
+    if($('#builder')) $('#builder').style.display='block';
+    if($('#acctBox')) $('#acctBox').style.display='block';
+    var tb=$('#tierBanner'); if(tb&&!$('#siLink')){ var sl=document.createElement('p'); sl.id='siLink'; sl.style.cssText='margin:-.6rem 0 1rem;font-size:.95rem'; sl.innerHTML='Already have an account? <a href="/order/?signin=1" style="color:#0091C7;font-weight:700">Sign in first</a>'; tb.parentNode.insertBefore(sl,tb.nextSibling); }
+    renderSamples(); calc();
+  }
+  (function(){ try{ var tk=new URLSearchParams(location.search).get('token'); var si=new URLSearchParams(location.search).get('signin'); if(!tk && !si && !window.BA_OWNER) guestStart(); }catch(e){} })();
+  (function(){ var ae=$('#acEmail'); if(ae) ae.addEventListener('input',function(){ if(ACCT&&ACCT.guest) ACCT.email=ae.value.trim().toLowerCase(); }); })();
+  document.addEventListener('click',function(ev){
+    var s=document.getElementById('submit'); if(!s||ev.target!==s||!ACCT||!ACCT.guest) return;
+    ev.stopPropagation(); ev.preventDefault();
+    var e=$('#err'); e.style.display='none';
+    var say=function(x,f){e.textContent=x;e.style.display='block';if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}};
+    if(!$('#name').value.trim()){ say('One thing is missing: type your name in the "Contact name" box above, then press Review my order again.',$('#name')); return; }
+    var em=$('#acEmail').value.trim().toLowerCase(), pw=$('#acPw').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ say('Enter your email in the "Your account" box, then press Review my order again.',$('#acEmail')); return; }
+    if(!pw||pw.length<8){ say('Choose a password of at least 8 characters in the "Your account" box. Already have an account? Use your password.',$('#acPw')); return; }
+    s.disabled=true; var old=s.textContent; s.textContent='Setting up your account…';
+    var fail=function(x){ s.disabled=false; s.textContent=old; say(x||'Your account could not be set up. Nothing was saved. Please press Review my order again.'); };
+    var post=function(u,b){ return fetch(BT.worker+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._status=r.status;return j;});}); };
+    var ref=(function(){try{return new URLSearchParams(location.search).get('ref')||localStorage.getItem('ba_ref')||'';}catch(x){return '';}})();
+    var lang=(function(){try{return localStorage.getItem('ba_lang')||'';}catch(x){return '';}})();
+    var src=null; try{src=(window.baSource&&baSource())||null;}catch(x){}
+    post('/api/register',{email:em,password:pw,name:$('#name').value.trim(),ref:ref,lang:lang,source:src})
+    .then(function(r){
+      if(r&&r.ok&&r.token) return r.token;
+      if(r&&r._status===409) return post('/api/pwlogin',{email:em,password:pw}).then(function(d){ if(d&&d.ok&&d.token) return d.token; throw 'pw'; });
+      throw (r&&r.error)||'x';
+    })
+    .then(function(token){
+      return fetch(BT.worker+'/api/session-tier?token='+encodeURIComponent(token)).then(function(r){return r.json();}).then(function(j){
+        var keep=ACCT.cobrandLinks||[];
+        ACCT={email:em,session:token,lifetimeVials:j.lifetimeVials||0,firstVialUsed:!!j.firstVialUsed,found:!!j.found,promo:j.promo||null,credit:j.credit||0,tierBase:j.tierBase||0,cobrandLinks:(j.cobrandLinks||[]).concat(keep.filter(function(l){return String(l.id).indexOf('tmp')===0;})),certUnlocked:true,house:!!j.house,cobrandFee:j.cobrandFee||75,refRate:j.refRate||0,company:j.company||'',firstEligible:!!j.firstEligible};
+        var co=$('#company'); if(j.company&&co&&!co.value.trim()) co.value=j.company;
+        // save the buyer companies typed on this page to the new account, then swap in their saved ids
+        return GUEST_COS.reduce(function(pr,g){ return pr.then(function(){ return post('/api/cobrand-request',{email:em,token:token,company:g.company,contact_name:g.contact_name,contact_email:g.contact_email,country:g.country,regid:g.regid,certify:true}).then(function(x){
+          if(!x||!x.ok||!x.id) throw ('The company '+g.company+' could not be saved: '+((x&&x.error)||'please try again.'));
+          ACCT.cobrandLinks=ACCT.cobrandLinks.filter(function(l){return l.id!==g.id;}); if(!ACCT.cobrandLinks.some(function(l){return l.id===x.id;})) ACCT.cobrandLinks.push({id:x.id,company_name:x.company||g.company});
+          $$('.certco .cco').forEach(function(s2){ var v=s2.value===g.id?x.id:s2.value; s2.innerHTML=certCoOpts(v); s2.value=v; });
+        }); }); }, Promise.resolve());
+      });
+    })
+    .then(function(){ GUEST_COS=[]; if($('#acctBox')) $('#acctBox').style.display='none'; s.disabled=false; s.textContent=old; calc(); s.click(); })
+    .catch(function(x){ if(x==='pw') return fail('That password doesn’t match the account for this email. Forgot it? Reset it at BrillianceAnalytics.com/account.'); fail(typeof x==='string'&&x!=='x'?x:''); });
+  },true);
+
   (function(){ try{ var rf=new URLSearchParams(location.search).get('ref'); if(rf) localStorage.setItem('ba_ref',rf.toUpperCase()); }catch(e){} })();
   (function(){ var a=document.getElementById('ppLink'); if(!a) return; a.addEventListener('click',function(ev){ var tk=(typeof ACCT!=='undefined'&&ACCT&&ACCT.session)||''; ev.preventDefault(); window.open('/account/partner'+(tk?'?token='+encodeURIComponent(tk):''),'_blank','noopener'); }); })();
 })();

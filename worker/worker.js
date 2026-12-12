@@ -670,6 +670,7 @@ function orderSamplesArrived(o){
   return !!o.receivedAt || !!o.paid || (Number(o.amountPaid)||0) > 0 || ["paid","in_analysis","sent_to_lab","complete","completed","released"].indexOf(st) !== -1;
 }
 async function certUnlockedFor(env, acct, email){
+  return true; // Dec 11 2026 (Krisstael): certificates for other companies are open from the first order ($75 is public)
   if (isHouseEmail(email)) return true;
   const refs = (acct && Array.isArray(acct.orders)) ? acct.orders.slice(-25) : [];
   for (const r of refs) { const o = await getJSON(env, `order:${r}`); if (orderSamplesArrived(o)) return true; }
@@ -1063,7 +1064,7 @@ async function sendSMS(env, to, body) {
   } catch (e) { return { ok: false, error: String(e) }; }
 }
 // ---- BUILD CHECK (Nov 19 2026): which build is running, does the site match, are the standardized rules intact ----
-const BUILD_NO = 228;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
+const BUILD_NO = 229;            // set by pack.cjs on every handover; the site zip carries the same number in /build.json
 const BUILD_DATE = "December 11, 2026";
 async function buildCheck(env){
   const st = []; const add = (name, ok) => st.push({ name, ok: !!ok });
@@ -6640,7 +6641,7 @@ function accountPage(acct, orders, receipts, token, coaByKey, payBase, siteUrl, 
   const site = siteUrl || "https://brillianceanalytics.com";
   // W-028: certificate pricing, holder tools, blocks & earnings are hidden until an order reaches "Samples received" (or later). House accounts always see everything.
   const _RECEIVED_PLUS = ["received","paid","in_analysis","complete","completed"];
-  const certUnlocked = isHouseEmail(acct.email) || (orders||[]).some(o=> orderSamplesArrived(o));
+  const certUnlocked = true; // Dec 11 2026: open from the first order
   const _credits = blockCredits(acct), _blkExp = blockNextExpiry(acct), _isHouseAcct = isHouseEmail(acct.email);
   const _links0 = Array.isArray(acct.cobrandLinks) ? acct.cobrandLinks : [];
   const _selCss = "width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #d7e2e6;border-radius:8px;font-size:14px";
@@ -12050,7 +12051,7 @@ const __BA_HANDLER = {
         // W-028: block the certificate-holder page (and its $75) until this account has an order at "Samples received" or later.
         {
           const _em = String(email).toLowerCase().trim();
-          let _unlocked = isHouseEmail(_em);
+          let _unlocked = true; // Dec 11 2026: open from the first order
           if (!_unlocked && _em) {
             const _ords = await listAllOrders(env);
             _unlocked = _ords.some(o => String(o.email||"").toLowerCase().trim()===_em && orderSamplesArrived(o));
